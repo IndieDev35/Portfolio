@@ -933,17 +933,35 @@ else try {
   const say = (t, bad) => { log.textContent = t; log.style.color = bad ? "var(--acc)" : "var(--muted)"; };
   const onPages = /github\.io$/.test(location.hostname);
   async function gh(path, opt) {
-    const res = await fetch("https://api.github.com/repos/" + GH.o + "/" + GH.r + path, Object.assign({headers: {Authorization: "Bearer " + GH.t, Accept: "application/vnd.github+json"}}, opt || {}));
+    const res = await fetch("https://api.github.com/repos/" + GH.o + "/" + GH.r + path, Object.assign({cache: "no-store", headers: {Authorization: "Bearer " + GH.t, Accept: "application/vnd.github+json"}}, opt || {}));
     if (!res.ok && res.status !== 404) { let m = ""; try { m = (await res.json()).message || ""; } catch (e) {} if (res.status === 403 || res.status === 401) m = "Anahtarın bu depoya yazma izni yok. GitHub'da anahtarın Contents iznini Read and write yap"; throw new Error(res.status + (m ? " · " + m : "")); }
     return res;
   }
   const enc = p => p.split("/").map(encodeURIComponent).join("/");
-  async function sha(p) { const r = await gh("/contents/" + enc(p) + "?ref=" + encodeURIComponent(GH.b)); return r.status === 404 ? null : (await r.json()).sha; }
+  async function sha(p) { const r = await gh("/contents/" + enc(p) + "?ref=" + encodeURIComponent(GH.b) + "&t=" + Date.now(), {cache: "no-store"}); return r.status === 404 ? null : (await r.json()).sha; }
   async function put(p, b64, msg) { const s = await sha(p), body = {message: msg, content: b64, branch: GH.b}; if (s) body.sha = s; await gh("/contents/" + enc(p), {method: "PUT", body: JSON.stringify(body)}); }
   async function del(p, msg) { const s = await sha(p); if (s) await gh("/contents/" + enc(p), {method: "DELETE", body: JSON.stringify({message: msg, sha: s, branch: GH.b})}); }
   const fileB64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(f); });
   const textB64 = s => { const b = new TextEncoder().encode(s); let out = ""; for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(out); };
-  const saveList = msg => put("projects.json", textB64(JSON.stringify(PROJECTS, null, 2) + "\n"), msg);
+  const keyOf = p => p.model || p.image || p.title;
+  async function remoteList() {
+    const r = await gh("/contents/projects.json?ref=" + encodeURIComponent(GH.b) + "&t=" + Date.now());
+    if (r.status === 404) return {list: [], sha: null};
+    const j = await r.json(), bin = atob((j.content || "").replace(/\s/g, "")), bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    let list = []; try { list = JSON.parse(new TextDecoder().decode(bytes)); } catch (e) {}
+    return {list: Array.isArray(list) ? list : [], sha: j.sha};
+  }
+  async function updateList(change, msg) {
+    for (let t = 0; t < 3; t++) {
+      const {list, sha: s} = await remoteList(), next = change(list.slice());
+      const body = {message: msg, content: textB64(JSON.stringify(next, null, 2) + "\n"), branch: GH.b}; if (s) body.sha = s;
+      const r = await fetch("https://api.github.com/repos/" + GH.o + "/" + GH.r + "/contents/projects.json", {method: "PUT", cache: "no-store", headers: {Authorization: "Bearer " + GH.t, Accept: "application/vnd.github+json"}, body: JSON.stringify(body)});
+      if (r.ok) { PROJECTS = next; return; }
+      if (r.status !== 409 && r.status !== 422) { let m = ""; try { m = (await r.json()).message || ""; } catch (e) {} if (r.status === 403 || r.status === 401) m = "Anahtarın bu depoya yazma izni yok. GitHub'da anahtarın Contents iznini Read and write yap"; throw new Error(r.status + (m ? " · " + m : "")); }
+      await new Promise(ok => setTimeout(ok, 800));
+    }
+    throw new Error("Liste o sırada başka bir yerde değişti, tekrar dene");
+  }
   const slug = t => (t.toLowerCase().replace(/[çğıöşü]/g, c => ({"ç":"c","ğ":"g","ı":"i","ö":"o","ş":"s","ü":"u"}[c])).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "is") + "-" + Date.now().toString(36);
   const refresh = () => { renderInv(); app.thumbs && app.thumbs(); app.open && app.open(0); };
 
@@ -968,9 +986,10 @@ else try {
       const info = await (await gh("")).json();
       if (!info.permissions || !info.permissions.push) throw new Error("Bu anahtarın depoya yazma izni yok");
       try { localStorage.setItem(KEY, JSON.stringify(GH)); } catch (e) {}
-      $("#e-token").value = ""; say("Bağlandı. Artık iş ekleyip silebilirsin."); paint();
+      $("#e-token").value = ""; say("Bağlandı. Artık iş ekleyip silebilirsin."); paint(); syncFromRepo();
     } catch (e) { GH = null; say("Bağlanamadı: " + e.message, true); }
   });
+  async function syncFromRepo() { try { const {list} = await remoteList(); PROJECTS = list; refresh(); } catch (e) {} }
   $("#e-logout").addEventListener("click", () => { GH = null; try { localStorage.removeItem(KEY); } catch (e) {} say("Bağlantı kesildi, anahtar bu tarayıcıdan silindi."); paint(); });
 
   $("#e-form").addEventListener("submit", async e => {
@@ -985,7 +1004,7 @@ else try {
     try {
       if (glb) { item.model = "models/" + id + ".glb"; say("Model yükleniyor (" + Math.round(glb.size / 1024 / 1024 * 10) / 10 + " MB)…"); await put(item.model, await fileB64(glb), "Add model: " + title); localBlob[item.model] = URL.createObjectURL(glb); }
       if (pic) { const ext = (pic.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, ""); item.image = "images/" + id + "." + ext; say("Görsel yükleniyor…"); await put(item.image, await fileB64(pic), "Add image: " + title); localBlob[item.image] = URL.createObjectURL(pic); }
-      PROJECTS.unshift(item); say("Liste kaydediliyor…"); await saveList("Add work: " + title);
+      say("Liste kaydediliyor…"); await updateList(l => { l.unshift(item); return l; }, "Add work: " + title);
       f.reset(); refresh();
       say("Kaydedildi. Sitede herkes için görünmesi 1-2 dakika sürebilir.");
     } catch (err) { say("Kaydedilemedi: " + err.message, true); }
@@ -993,13 +1012,13 @@ else try {
   });
 
   async function removeAt(list, msg) {
-    const gone = list.map(i => PROJECTS[i]);
-    PROJECTS = PROJECTS.filter((p, i) => !list.includes(i));
+    const gone = list.map(i => PROJECTS[i]), keys = gone.map(keyOf);
     try {
-      say("Siliniyor…"); await saveList(msg);
+      say("Siliniyor…");
+      await updateList(l => l.filter(p => !keys.includes(keyOf(p))), msg);
       for (const p of gone) { if (p.model) await del(p.model, "Remove model: " + p.title); if (p.image && p.image.indexOf("images/") === 0) await del(p.image, "Remove image: " + p.title); }
       refresh(); say(gone.length + " iş silindi.");
-    } catch (err) { PROJECTS = PROJECTS.concat(gone); refresh(); say("Silinemedi: " + err.message, true); }
+    } catch (err) { refresh(); say("Silinemedi: " + err.message, true); }
   }
   $("#inv").addEventListener("click", e => {
     const b = e.target.closest("[data-del]"); if (!b || !GH) return;
@@ -1015,8 +1034,9 @@ else try {
     removeAt(list, "Remove sample works");
   });
   paint();
+  if (GH) window.__syncRepo = syncFromRepo;
 }
-loadProjects().then(() => { app.open && app.open(0); app.thumbs && app.thumbs(); });
+loadProjects().then(() => { app.open && app.open(0); app.thumbs && app.thumbs(); if (window.__syncRepo) window.__syncRepo(); });
 }
 </script>
 </body>
