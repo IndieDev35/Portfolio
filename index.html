@@ -199,6 +199,9 @@ nav a.on kbd{border-color:var(--acc);color:var(--acc)}
 .fps{position:absolute;left:58px;top:76px;font:500 14px var(--hud);color:var(--muted);pointer-events:none}
 @media(max-width:700px){.fps{display:none}}
 @media(max-width:700px){.rl,.rr,.rt{display:none}.hudtop{left:22px;right:22px}.up{right:22px;top:72px}#prev{left:12px}#next{right:12px}.modes button{padding:0 10px;font-size:14px}.view{height:62vh}}
+.portrait.has{position:relative;padding:6px;border:2px solid var(--line2);background:#0b2b31;background-image:var(--brk);background-repeat:no-repeat;border-radius:0;clip-path:var(--ch)}
+.portrait.has img{display:block;clip-path:var(--ch)}
+.plv{position:absolute;left:14px;bottom:14px;font:700 15px var(--hud);color:#2a1006;background:linear-gradient(#ff9160,#f2521d);padding:4px 10px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -336,7 +339,7 @@ const CONFIG = {
   xp: 70,
   status: "Yeni projelere açık",
   tagline: "Bağımsız oyun geliştiricisiyim. 3D modelden level tasarımına, oyun tasarımından motor içi kuruluma kadar oyunun her katmanında çalışıyorum. Sağdaki sahneyi sürükleyip döndür, işlerimi envanterde gez.",
-  portrait: "",
+  portrait: "images/avatar.jpg",
   facts: [["Sınıf","3D Game Artist"],["Deneyim","8 yıl"],["Roller","3D Artist, Level Designer, Game Designer"],["Çalışma","Bağımsız oyun geliştirici"],["Araçlar","Blender, Unity, Gemini, Canva"]],
   bio: [
     "Bağımsız bir oyun geliştiricisi olarak oyunlarımın görsel ve oynanış tarafını birlikte kuruyorum: 3D artist, level designer ve game designer şapkalarını aynı anda takıyorum.",
@@ -381,7 +384,7 @@ $("#hudlvl").textContent = "Sv. " + CONFIG.level + " · 3D Game Artist";
 $("#xp").style.width = CONFIG.xp + "%";
 $("#status").textContent = CONFIG.status; $("#tagline").textContent = CONFIG.tagline;
 $("#foot").textContent = "© " + new Date().getFullYear() + " " + CONFIG.name;
-if (CONFIG.portrait) $("#portrait").innerHTML = '<img alt="' + esc(CONFIG.name) + '" src="' + esc(CONFIG.portrait) + '">';
+if (CONFIG.portrait) { $("#portrait").classList.add("has"); $("#portrait").innerHTML = '<img alt="' + esc(CONFIG.name) + '" src="' + esc(CONFIG.portrait) + '"><span class="plv">Sv. ' + CONFIG.level + '</span>'; }
 $("#facts").innerHTML = CONFIG.facts.map(f => "<dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd>").join("");
 $("#bio").innerHTML = CONFIG.bio.map(p => "<p>" + esc(p) + "</p>").join("");
 $("#attr").innerHTML = CONFIG.attributes.map(a => '<div><span>' + esc(a[0]) + '</span><s><i style="width:' + (+a[1]) + '%"></i></s><b>' + (+a[1]) + '</b></div>').join("");
