@@ -202,6 +202,21 @@ nav a.on kbd{border-color:var(--acc);color:var(--acc)}
 .portrait.has{position:relative;padding:6px;border:2px solid var(--line2);background:#0b2b31;background-image:var(--brk);background-repeat:no-repeat;border-radius:0;clip-path:var(--ch)}
 .portrait.has img{display:block;clip-path:var(--ch)}
 .plv{position:absolute;left:14px;bottom:14px;font:700 15px var(--hud);color:#2a1006;background:linear-gradient(#ff9160,#f2521d);padding:4px 10px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.item .row{margin-top:auto;gap:8px}.item .row button{min-height:44px;padding:0 16px;font-size:15px}
+.item .del{display:none}body.editing .item .del{display:inline-flex;border-color:#b5432a;color:#ffb39b}
+.empty{grid-column:1/-1;text-align:center;padding:40px}.empty p{margin:8px auto 0;color:var(--muted)}
+.ebtn{background:none;border:0;min-height:44px;padding:0;color:var(--muted);font:500 14px var(--hud);text-decoration:underline;cursor:pointer}
+.edit{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:60;background:#0b2b31;border-left:2px solid var(--acc);box-shadow:-20px 0 50px rgba(0,0,0,.5);padding:20px 22px 30px;overflow-y:auto}
+.edit[hidden]{display:none}
+.eh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.eh button{min-height:44px;width:44px;padding:0;justify-content:center}
+.edit p{color:var(--muted);font-size:15px}.enote{color:var(--acc2)!important}
+.edit label{display:grid;gap:6px;margin-bottom:12px;font:600 14px var(--hud);color:var(--muted)}
+.edit input,.edit select,.edit textarea{font:16px Rubik,system-ui,sans-serif;color:var(--ink);background:#07202a;border:1.5px solid var(--line2);border-radius:4px;padding:10px 12px;min-height:44px;width:100%}
+.edit input[type=file]{padding:8px}
+.edit input:focus-visible,.edit select:focus-visible,.edit textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:1px}
+.edit form{border-top:2px solid var(--line);padding-top:14px;margin:12px 0 16px}.edit form h3{margin-bottom:12px}
+.e2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ewho b{color:var(--ink)}.elog{min-height:1.5em;font-weight:500}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -314,9 +329,38 @@ nav a.on kbd{border-color:var(--acc);color:var(--acc)}
 </main>
 
 <footer class="band" style="padding-block:22px">
- <div class="wrap"><span id="foot">© Kıvanç Ünver</span><span>Sahneyi sürükle, yakınlaştır, modeli incele.</span></div>
+ <div class="wrap"><span id="foot">© Kıvanç Ünver</span><span>Sahneyi sürükle, yakınlaştır, modeli incele. <button class="ebtn" id="editbtn">Düzenleme modu</button></span></div>
 </footer>
 
+<aside class="edit" id="edit" hidden aria-label="Düzenleme modu">
+ <div class="eh"><h3>Düzenleme modu</h3><button id="e-close" aria-label="Kapat">✕</button></div>
+ <p class="enote" id="e-note">Kaydetme sadece GitHub'daki sitende çalışır: indiedev35.github.io/Portfolio</p>
+ <div id="e-login">
+  <p>İşlerin GitHub'daki Portfolio deponda saklanır ve herkes görür. Bağlanmak için sadece bu depoya yazma izni olan bir GitHub anahtarı gir. Anahtar yalnızca bu tarayıcıda kalır.</p>
+  <label>GitHub kullanıcı adı<input id="e-owner" value="IndieDev35" autocomplete="off"></label>
+  <label>Depo<input id="e-repo" value="Portfolio" autocomplete="off"></label>
+  <label>Dal<input id="e-branch" value="main" autocomplete="off"></label>
+  <label>Erişim anahtarı<input id="e-token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+  <button class="pri" id="e-connect">Bağlan</button>
+ </div>
+ <div id="e-work" hidden>
+  <p class="ewho">Bağlı: <b id="e-who"></b></p>
+  <form id="e-form">
+   <h3>Yeni iş ekle</h3>
+   <label>Ad<input id="e-title" required></label>
+   <div class="e2"><label>Tür<input id="e-type" placeholder="Karakter"></label><label>Yıl<input id="e-year" inputmode="numeric" placeholder="2026"></label></div>
+   <label>Nadirlik<select id="e-rar"><option>Efsanevi</option><option>Epik</option><option selected>Nadir</option><option>Sıradan</option></select></label>
+   <label>Araçlar (virgülle)<input id="e-tools" placeholder="Blender, Unity"></label>
+   <label>Açıklama<textarea id="e-desc" rows="3"></textarea></label>
+   <label>3D model (.glb)<input id="e-glb" type="file" accept=".glb"></label>
+   <label>Görsel (isteğe bağlı)<input id="e-img" type="file" accept="image/png,image/jpeg,image/webp"></label>
+   <button class="pri" id="e-save" type="submit">Kaydet</button>
+  </form>
+  <p>Envanterdeki her işin altında artık bir Sil butonu var.</p>
+  <div class="row"><button id="e-samples">Tüm örnek işleri sil</button><button id="e-logout">Bağlantıyı kes</button></div>
+ </div>
+ <p class="elog" id="elog" role="status" aria-live="polite"></p>
+</aside>
 <div class="toast" id="toast" role="status" aria-live="polite"><div class="star"></div><div><b id="tt">Başarım açıldı</b><span id="ts"></span></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -390,12 +434,39 @@ $("#facts").innerHTML = CONFIG.facts.map(f => "<dt>" + esc(f[0]) + "</dt><dd>" +
 $("#bio").innerHTML = CONFIG.bio.map(p => "<p>" + esc(p) + "</p>").join("");
 $("#attr").innerHTML = CONFIG.attributes.map(a => '<div><span>' + esc(a[0]) + '</span><s><i style="width:' + (+a[1]) + '%"></i></s><b>' + (+a[1]) + '</b></div>').join("");
 const rcol = {"Efsanevi":"#ffd166","Epik":"#ff8a65","Nadir":"#7fd3ff","Sıradan":"#a8c4c1"};
-$("#inv").innerHTML = CONFIG.projects.map((p, i) =>
-  '<article class="item" data-i="' + i + '"><div class="thumb" id="th' + i + '"><span class="rar" style="color:' + (rcol[p.rarity] || "#a8c4c1") + '">' + esc(p.rarity) + '</span>' +
-  (p.image ? '<img alt="' + esc(p.title) + '" src="' + esc(p.image) + '">' : '') + '</div>' +
-  '<div class="b"><h3>' + esc(p.title) + '</h3><p>' + esc(p.type) + ' · ' + esc(p.year) + '</p><p>' + esc(p.desc) + '</p>' +
-  '<div class="chips">' + p.tools.map(t => "<span>" + esc(t) + "</span>").join("") + '</div>' +
-  '<button data-open="' + i + '">3D incele</button></div></article>').join("");
+let PROJECTS = CONFIG.projects.slice();
+const localBlob = {};
+const app = {};
+const srcOf = u => localBlob[u] || u;
+function bindTilt(c) {
+  c.addEventListener("pointermove", e => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || e.pointerType !== "mouse") return;
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = "rotateY(" + (x * 10) + "deg) rotateX(" + (-y * 10) + "deg) translateZ(6px)";
+  });
+  c.addEventListener("pointerleave", () => c.style.transform = "");
+}
+function renderInv() {
+  const inv = $("#inv");
+  if (!PROJECTS.length) {
+    inv.innerHTML = '<div class="card empty"><h3>Envanter boş</h3><p>Yeni işler yakında burada olacak.</p></div>';
+    return;
+  }
+  inv.innerHTML = PROJECTS.map((p, i) =>
+    '<article class="item" data-i="' + i + '"><div class="thumb" id="th' + i + '"><span class="rar" style="color:' + (rcol[p.rarity] || "#a8c4c1") + '">' + esc(p.rarity || "Sıradan") + '</span>' +
+    (p.image ? '<img alt="' + esc(p.title) + '" src="' + esc(srcOf(p.image)) + '">' : '') + '</div>' +
+    '<div class="b"><h3>' + esc(p.title) + '</h3><p>' + esc(p.type || "") + (p.year ? ' · ' + esc(p.year) : '') + '</p><p>' + esc(p.desc || "") + '</p>' +
+    '<div class="chips">' + (p.tools || []).map(t => "<span>" + esc(t) + "</span>").join("") + '</div>' +
+    '<div class="row"><button data-open="' + i + '">3D incele</button><button class="del" data-del="' + i + '">Sil</button></div></div></article>').join("");
+  inv.querySelectorAll(".item").forEach(bindTilt);
+}
+renderInv();
+async function loadProjects() {
+  try {
+    const r = await fetch("projects.json?v=" + Date.now(), {cache: "no-store"});
+    if (r.ok) { const j = await r.json(); if (Array.isArray(j)) { PROJECTS = j; renderInv(); } }
+  } catch (e) {}
+}
 $("#tree").innerHTML = CONFIG.skills.map(b => {
   const avg = Math.round(b.items.reduce((s, x) => s + x[1], 0) / b.items.length);
   return '<div class="card branch"><h3>' + esc(b.branch) + '<span>Sv. ' + avg + '</span></h3>' +
@@ -437,14 +508,6 @@ document.querySelectorAll("main section").forEach(s => secObs.observe(s));
 document.addEventListener("keydown", e => {
   if (e.target.closest("input,textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
   const n = +e.key; if (n >= 1 && n <= 5) document.getElementById(secs[n - 1]).scrollIntoView();
-});
-document.querySelectorAll(".item").forEach(c => {
-  c.addEventListener("pointermove", e => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || e.pointerType !== "mouse") return;
-    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    c.style.transform = "rotateY(" + (x * 10) + "deg) rotateX(" + (-y * 10) + "deg) translateZ(6px)";
-  });
-  c.addEventListener("pointerleave", () => c.style.transform = "");
 });
 
 /* ---------- 3D scene ---------- */
@@ -774,12 +837,19 @@ else try {
       p => { if (p.total) vmsg.textContent = "Model yükleniyor… %" + Math.round(p.loaded / p.total * 100); else vmsg.textContent = "Model yükleniyor… " + Math.round(p.loaded / 1024) + " KB"; },
       () => { vmsg.textContent = "Bu model açılamadı. .glb dosyası olduğundan emin ol."; });
   }
-  function openProject(i) {
-    idx = (i + CONFIG.projects.length) % CONFIG.projects.length;
-    const p = CONFIG.projects[idx];
-    if (p.model) loadUrl(p.model, p.title);
-    else show(wrap((shapes[p.shape] || shapes.dugum)()), p.title);
+  function clearModel(label) {
+    if (current) scene.remove(current); current = null;
+    $("#pname").textContent = label; $("#tris").textContent = "0 üçgen";
   }
+  function openProject(i) {
+    if (!PROJECTS.length) { clearModel("Envanter boş"); return; }
+    idx = (i + PROJECTS.length) % PROJECTS.length;
+    const p = PROJECTS[idx];
+    if (p.model) loadUrl(srcOf(p.model), p.title);
+    else if (p.shape) show(wrap((shapes[p.shape] || shapes.dugum)()), p.title);
+    else clearModel(p.title);
+  }
+  app.open = openProject;
 
   $("#modes").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
@@ -826,25 +896,127 @@ else try {
     if (visible && e.key === "ArrowLeft" && !e.target.closest("nav")) openProject(idx - 1);
   });
 
-  // inventory thumbnails rendered from the placeholder models
-  const tr = new T.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
-  tr.setSize(400, 300, false); tr.outputEncoding = T.sRGBEncoding;
-  const ts = new T.Scene(); lights(ts);
-  const tc = new T.PerspectiveCamera(36, 4 / 3, .1, 50); tc.position.set(3.4, 2.4, 4.6); tc.lookAt(0, 1.1, 0);
-  const todo = CONFIG.projects.map((p, i) => [p, i]).filter(([p]) => !p.image && !p.model);
-  (function next() {
-    const it = todo.shift();
-    if (!it) { tr.dispose(); tr.forceContextLoss && tr.forceContextLoss(); return; }
-    const [p, i] = it, o = wrap((shapes[p.shape] || shapes.dugum)());
-    o.rotation.y = -.5; o.traverse(m => { if (m.isMesh) m.castShadow = true; });
-    ts.add(o); tr.render(ts, tc);
-    const img = new Image(); img.alt = p.title; img.src = tr.domElement.toDataURL("image/png");
-    document.getElementById("th" + i).appendChild(img);
-    ts.remove(o); setTimeout(next, 30);
-  })();
+  // inventory thumbnails: rendered from each project's model or placeholder
+  let tr = null, ts = null, tc = null;
+  function makeThumbs() {
+    if (!tr) {
+      tr = new T.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
+      tr.setSize(400, 300, false); tr.outputEncoding = T.sRGBEncoding;
+      ts = new T.Scene(); lights(ts);
+      tc = new T.PerspectiveCamera(36, 4 / 3, .1, 50); tc.position.set(3.4, 2.4, 4.6); tc.lookAt(0, 1.1, 0);
+    }
+    const todo = PROJECTS.map((p, i) => [p, i]).filter(([p]) => !p.image && (p.model || p.shape));
+    const snap = (o, p, i) => {
+      o.rotation.y = -.5; ts.add(o); tr.render(ts, tc);
+      const box = document.getElementById("th" + i);
+      if (box && PROJECTS[i] === p && !box.querySelector("img")) { const img = new Image(); img.alt = p.title; img.src = tr.domElement.toDataURL("image/png"); box.appendChild(img); }
+      ts.remove(o);
+    };
+    (function next() {
+      const it = todo.shift(); if (!it) return;
+      const [p, i] = it;
+      if (p.model && loader) loader.load(srcOf(p.model), g => { snap(wrap(g.scene), p, i); setTimeout(next, 30); }, undefined, () => setTimeout(next, 30));
+      else { snap(wrap((shapes[p.shape] || shapes.dugum)()), p, i); setTimeout(next, 30); }
+    })();
+  }
+  app.thumbs = makeThumbs;
+  makeThumbs();
 } catch (err) {
   vmsg.textContent = "Bu cihazda 3D sahne açılamadı (WebGL kapalı olabilir).";
 }
+
+/* ---------- edit mode: add and delete works, saved to the GitHub repo ---------- */
+{
+  const panel = $("#edit"), log = $("#elog"), KEY = "pf_gh";
+  let GH = null;
+  try { GH = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+  const say = (t, bad) => { log.textContent = t; log.style.color = bad ? "var(--acc)" : "var(--muted)"; };
+  const onPages = /github\.io$/.test(location.hostname);
+  async function gh(path, opt) {
+    const res = await fetch("https://api.github.com/repos/" + GH.o + "/" + GH.r + path, Object.assign({headers: {Authorization: "Bearer " + GH.t, Accept: "application/vnd.github+json"}}, opt || {}));
+    if (!res.ok && res.status !== 404) { let m = ""; try { m = (await res.json()).message || ""; } catch (e) {} throw new Error(res.status + (m ? " · " + m : "")); }
+    return res;
+  }
+  const enc = p => p.split("/").map(encodeURIComponent).join("/");
+  async function sha(p) { const r = await gh("/contents/" + enc(p) + "?ref=" + encodeURIComponent(GH.b)); return r.status === 404 ? null : (await r.json()).sha; }
+  async function put(p, b64, msg) { const s = await sha(p), body = {message: msg, content: b64, branch: GH.b}; if (s) body.sha = s; await gh("/contents/" + enc(p), {method: "PUT", body: JSON.stringify(body)}); }
+  async function del(p, msg) { const s = await sha(p); if (s) await gh("/contents/" + enc(p), {method: "DELETE", body: JSON.stringify({message: msg, sha: s, branch: GH.b})}); }
+  const fileB64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(f); });
+  const textB64 = s => { const b = new TextEncoder().encode(s); let out = ""; for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(out); };
+  const saveList = msg => put("projects.json", textB64(JSON.stringify(PROJECTS, null, 2) + "\n"), msg);
+  const slug = t => (t.toLowerCase().replace(/[çğıöşü]/g, c => ({"ç":"c","ğ":"g","ı":"i","ö":"o","ş":"s","ü":"u"}[c])).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "is") + "-" + Date.now().toString(36);
+  const refresh = () => { renderInv(); app.thumbs && app.thumbs(); app.open && app.open(0); };
+
+  function paint() {
+    const on = !!GH;
+    document.body.classList.toggle("editing", on);
+    $("#e-login").hidden = on; $("#e-work").hidden = !on;
+    if (on) $("#e-who").textContent = GH.o + "/" + GH.r + " · " + GH.b;
+    $("#e-note").hidden = onPages;
+  }
+  function openPanel() { panel.hidden = false; paint(); }
+  $("#editbtn").addEventListener("click", openPanel);
+  $("#e-close").addEventListener("click", () => { panel.hidden = true; });
+  if (location.hash === "#duzenle") openPanel();
+
+  $("#e-connect").addEventListener("click", async () => {
+    const t = $("#e-token").value.trim();
+    GH = {o: $("#e-owner").value.trim(), r: $("#e-repo").value.trim(), b: $("#e-branch").value.trim() || "main", t};
+    if (!t || !GH.o || !GH.r) { GH = null; say("Kullanıcı adı, depo ve anahtar gerekli.", true); return; }
+    say("Bağlanılıyor…");
+    try {
+      const info = await (await gh("")).json();
+      if (!info.permissions || !info.permissions.push) throw new Error("Bu anahtarın depoya yazma izni yok");
+      try { localStorage.setItem(KEY, JSON.stringify(GH)); } catch (e) {}
+      $("#e-token").value = ""; say("Bağlandı. Artık iş ekleyip silebilirsin."); paint();
+    } catch (e) { GH = null; say("Bağlanamadı: " + e.message, true); }
+  });
+  $("#e-logout").addEventListener("click", () => { GH = null; try { localStorage.removeItem(KEY); } catch (e) {} say("Bağlantı kesildi, anahtar bu tarayıcıdan silindi."); paint(); });
+
+  $("#e-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, glb = $("#e-glb").files[0], pic = $("#e-img").files[0], title = $("#e-title").value.trim();
+    if (!title) { say("İşe bir ad ver.", true); return; }
+    if (!glb && !pic) { say("Bir .glb modeli ya da görsel seç.", true); return; }
+    if (glb && glb.size > 95 * 1024 * 1024) { say("Model 95 MB'tan büyük, GitHub bunu kabul etmez.", true); return; }
+    const id = slug(title), item = {title, type: $("#e-type").value.trim(), year: $("#e-year").value.trim(), rarity: $("#e-rar").value,
+      tools: $("#e-tools").value.split(",").map(s => s.trim()).filter(Boolean), desc: $("#e-desc").value.trim()};
+    const btn = $("#e-save"); btn.disabled = true;
+    try {
+      if (glb) { item.model = "models/" + id + ".glb"; say("Model yükleniyor (" + Math.round(glb.size / 1024 / 1024 * 10) / 10 + " MB)…"); await put(item.model, await fileB64(glb), "Add model: " + title); localBlob[item.model] = URL.createObjectURL(glb); }
+      if (pic) { const ext = (pic.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, ""); item.image = "images/" + id + "." + ext; say("Görsel yükleniyor…"); await put(item.image, await fileB64(pic), "Add image: " + title); localBlob[item.image] = URL.createObjectURL(pic); }
+      PROJECTS.unshift(item); say("Liste kaydediliyor…"); await saveList("Add work: " + title);
+      f.reset(); refresh();
+      say("Kaydedildi. Sitede herkes için görünmesi 1-2 dakika sürebilir.");
+    } catch (err) { say("Kaydedilemedi: " + err.message, true); }
+    btn.disabled = false;
+  });
+
+  async function removeAt(list, msg) {
+    const gone = list.map(i => PROJECTS[i]);
+    PROJECTS = PROJECTS.filter((p, i) => !list.includes(i));
+    try {
+      say("Siliniyor…"); await saveList(msg);
+      for (const p of gone) { if (p.model) await del(p.model, "Remove model: " + p.title); if (p.image && p.image.indexOf("images/") === 0) await del(p.image, "Remove image: " + p.title); }
+      refresh(); say(gone.length + " iş silindi.");
+    } catch (err) { PROJECTS = PROJECTS.concat(gone); refresh(); say("Silinemedi: " + err.message, true); }
+  }
+  $("#inv").addEventListener("click", e => {
+    const b = e.target.closest("[data-del]"); if (!b || !GH) return;
+    if (b.dataset.sure) { removeAt([+b.dataset.del], "Remove work: " + (PROJECTS[+b.dataset.del] || {}).title); return; }
+    b.dataset.sure = "1"; b.textContent = "Emin misin? Sil";
+    setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = "Sil"; } }, 4000);
+  });
+  $("#e-samples").addEventListener("click", e => {
+    const b = e.currentTarget, list = PROJECTS.map((p, i) => (!p.model && !p.image) ? i : -1).filter(i => i >= 0);
+    if (!list.length) { say("Silinecek örnek iş kalmadı."); return; }
+    if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = list.length + " örneği silmek için tekrar bas"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Tüm örnek işleri sil"; }, 4000); return; }
+    delete b.dataset.sure; b.textContent = "Tüm örnek işleri sil";
+    removeAt(list, "Remove sample works");
+  });
+  paint();
+}
+loadProjects().then(() => { app.open && app.open(0); app.thumbs && app.thumbs(); });
 }
 </script>
 </body>

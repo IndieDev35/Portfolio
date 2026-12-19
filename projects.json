@@ -1,0 +1,107 @@
+[
+  {
+    "title": "Zırhlı robot karakter",
+    "type": "Karakter",
+    "year": "2026",
+    "rarity": "Efsanevi",
+    "tools": [
+      "Blender",
+      "Unity"
+    ],
+    "desc": "Oyuna hazır sci-fi karakter. Poligon sayısı, doku çözünürlüğü ve rolünü buraya yaz.",
+    "shape": "robot"
+  },
+  {
+    "title": "Uçan ada level'ı",
+    "type": "Level design",
+    "year": "2026",
+    "rarity": "Epik",
+    "tools": [
+      "Blender",
+      "Unity"
+    ],
+    "desc": "Modüler parçalarla kurulmuş, oyuncuyu yukarı taşıyan platform bölümü.",
+    "shape": "ada"
+  },
+  {
+    "title": "Plazma tüfeği",
+    "type": "Silah",
+    "year": "2026",
+    "rarity": "Epik",
+    "tools": [
+      "Blender",
+      "Unity"
+    ],
+    "desc": "Birinci şahıs görünüm için detaylı silah modeli.",
+    "shape": "silah"
+  },
+  {
+    "title": "Keşif gemisi",
+    "type": "Araç",
+    "year": "2025",
+    "rarity": "Nadir",
+    "tools": [
+      "Blender"
+    ],
+    "desc": "Düşük poligonlu, oyuncunun kullanabildiği uzay aracı.",
+    "shape": "gemi"
+  },
+  {
+    "title": "Enerji kristalleri",
+    "type": "Prop seti",
+    "year": "2025",
+    "rarity": "Nadir",
+    "tools": [
+      "Blender",
+      "Unity"
+    ],
+    "desc": "Parlayan dokulu, toplanabilir oyun objeleri.",
+    "shape": "kristal"
+  },
+  {
+    "title": "Gözcü kulesi",
+    "type": "Ortam",
+    "year": "2025",
+    "rarity": "Nadir",
+    "tools": [
+      "Blender",
+      "Unity"
+    ],
+    "desc": "Level'da yön bulmayı sağlayan, uzaktan görünen işaret yapısı.",
+    "shape": "kule"
+  },
+  {
+    "title": "Stilize orman",
+    "type": "Ortam",
+    "year": "2025",
+    "rarity": "Sıradan",
+    "tools": [
+      "Blender"
+    ],
+    "desc": "Düşük poligonlu ağaç ve kaya kiti.",
+    "shape": "agac"
+  },
+  {
+    "title": "Hazine sandığı",
+    "type": "Prop",
+    "year": "2024",
+    "rarity": "Sıradan",
+    "tools": [
+      "Blender",
+      "Canva"
+    ],
+    "desc": "Açılma animasyonlu ödül objesi.",
+    "shape": "sandik"
+  },
+  {
+    "title": "Prosedürel heykel",
+    "type": "Çalışma",
+    "year": "2024",
+    "rarity": "Sıradan",
+    "tools": [
+      "Blender"
+    ],
+    "desc": "Parametreyle değişen soyut form denemesi.",
+    "shape": "dugum"
+  }
+]
