@@ -2,20 +2,14 @@
   {
     "title": "Droid",
     "type": "Karakter",
-    "year": "",
-    "rarity": "Epik",
-    "tools": [],
-    "desc": "",
-    "model": "models/Droid.glb"
-  },
-  {
-    "title": "Rocket Launcher",
-    "type": "Silah",
-    "year": "",
-    "rarity": "Epik",
-    "tools": [],
-    "desc": "",
-    "model": "models/Rocket Launcher .glb"
+    "year": "2025",
+    "rarity": "Nadir",
+    "tools": [
+      "Blender",
+      "Unity"
+    ],
+    "desc": "Droid Flying Objects",
+    "model": "models/droid-mxu73xhp.glb"
   },
   {
     "title": "Zırhlı robot karakter",
