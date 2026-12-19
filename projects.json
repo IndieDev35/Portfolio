@@ -1,5 +1,17 @@
 [
   {
+    "title": "Rocket Launcher",
+    "type": "Asset",
+    "year": "2025",
+    "rarity": "Epik",
+    "tools": [
+      "Blender",
+      "Unity"
+    ],
+    "desc": "Rocket",
+    "model": "models/rocket-launcher-mxu75pgu.glb"
+  },
+  {
     "title": "Droid",
     "type": "Karakter",
     "year": "2025",
