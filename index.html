@@ -361,9 +361,10 @@ const CONFIG = {
     {branch:"Tasarım rolleri", items:[["3D Art",8],["Level design",8],["Game design",7],["Bağımsız geliştirme",7]]}
   ],
   experience: [
-    {when:"Yıl – şimdi", title:"Bağımsız Oyun Geliştiricisi", who:"Kendi oyun projelerim", done:false, points:["3D model, level ve oyun tasarımı","Unity'de oyuna entegrasyon"]},
-    {when:"Yıl – yıl", title:"3D Artist", who:"Proje ya da stüdyo adı", done:true, points:["Karakter, prop ve ortam modelleri"]},
-    {when:"Yıl – yıl", title:"Level & Game Designer", who:"Proje adı", done:true, points:["Bölüm akışı, oynanış kuralları ve denge"]}
+    {when:"2023 – şimdi", title:"Bağımsız Oyun Geliştiricisi", who:"Kendi oyun projelerim", done:false, points:[]},
+    {when:"Kasım 2022 – Mayıs 2023", title:"Level & Game Designer", who:"Game Circle Kuluçka · RAK Games", done:true, points:[]},
+    {when:"Nisan – Ekim 2022", title:"3D Artist", who:"Anisoft Games", done:true, points:[]},
+    {when:"2016 – 2018", title:"Bağımsız Oyun Geliştiricisi", who:"Kendi oyun projelerim", done:true, points:[]}
   ],
   email: "kivanc.unver@outlook.com",
   cv: "",
@@ -399,8 +400,8 @@ $("#tree").innerHTML = CONFIG.skills.map(b => {
 }).join("");
 $("#log").innerHTML = CONFIG.experience.map(e =>
   '<div class="q"><time>' + esc(e.when) + '</time><div class="card"><h3>' + esc(e.title) + '</h3><div class="who">' + esc(e.who) +
-  ' · <span class="' + (e.done ? "done" : "") + '" style="' + (e.done ? "" : "color:var(--acc2);font:600 13px var(--hud)") + '">' + (e.done ? "Tamamlandı" : "Devam ediyor") + '</span></div><ul>' +
-  e.points.map(p => "<li>" + esc(p) + "</li>").join("") + '</ul></div></div>').join("");
+  ' · <span class="' + (e.done ? "done" : "") + '" style="' + (e.done ? "" : "color:var(--acc2);font:600 13px var(--hud)") + '">' + (e.done ? "Tamamlandı" : "Devam ediyor") + '</span></div>' +
+  (e.points.length ? '<ul>' + e.points.map(p => "<li>" + esc(p) + "</li>").join("") + '</ul>' : '') + '</div></div>').join("");
 $("#mail").textContent = CONFIG.email;
 if (CONFIG.cv) $("#cv").href = CONFIG.cv; else $("#cv").remove();
 $("#links").innerHTML = CONFIG.links.map(l => '<a class="btn" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>').join("");
