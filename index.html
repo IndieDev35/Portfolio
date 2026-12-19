@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kıvanç Ünver portfolyo</title>
+<meta name="claude:search" content="Oyun arayüzü gibi tasarlanmış, CV tarzında bir 3D artist portfolyo sitesi. Ziyaretçi döndürülebilir bir 3D sahnede modelleri inceler, tel kafes, kil ve normal görünümleri arasında geçer ve kendi .glb dosyasını yükleyebilir. Koyu camgöbeği zemin, mercan vurgu ve HUD tarzı menü, envanter, yetenek ağacı ve görev günlüğü bölümleri var. Video oyunu menüsü, RPG karakter kartı, model görüntüleyici.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2a30;--bg2:#082126;--panel:#11373e;--line:#215059;--ink:#f3ecdc;--muted:#a8c4c1;--acc:#ff6a3d;--acc2:#ffd166;--hud:"Chakra Petch",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;
+ background-image:linear-gradient(var(--bg2) 1px,transparent 1px),linear-gradient(90deg,var(--bg2) 1px,transparent 1px);background-size:44px 44px}
+a{color:var(--acc2)}
+h1,h2,h3{font-family:var(--hud);line-height:1.05;margin:0}
+h1{font-size:clamp(38px,5.4vw,58px);font-weight:700}
+h2{font-size:clamp(32px,4vw,48px);font-weight:700}
+h3{font-size:20px;font-weight:600}
+p{margin:0 0 12px;max-width:65ch}
+button,.btn{font:600 16px/1 var(--hud);color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:6px;min-height:44px;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .12s,border-color .12s,background .12s}
+button:hover,.btn:hover{border-color:var(--acc);transform:translateY(-1px)}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible+label{outline:3px solid var(--acc2);outline-offset:2px}
+.pri{background:var(--acc);border-color:var(--acc);color:#1b0d07}
+.pri:hover{background:#ff8460;border-color:#ff8460}
+kbd{font:500 13px var(--hud);border:1px solid var(--line);border-bottom-width:3px;border-radius:4px;padding:0 5px;color:var(--muted)}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.dark{background-color:var(--bg2)}
+
+/* HUD bar */
+header{position:sticky;top:0;z-index:20;background:rgba(8,33,38,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.hud{max-width:1240px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
+.me{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;color:var(--ink)}
+.hex{width:42px;height:46px;display:grid;place-items:center;background:var(--acc);color:#1b0d07;font:700 17px var(--hud);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.me b{font:700 16px var(--hud);display:block}
+.xp{width:120px;height:7px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:4px}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;font:600 15px var(--hud);color:var(--muted);text-decoration:none;padding:10px 12px;border-radius:6px;border:2px solid transparent;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);border-color:var(--acc);background:var(--panel)}
+@media(max-width:820px){.hud{flex-wrap:wrap;gap:6px 12px;padding-block:8px}nav{margin-left:0;width:100%}nav kbd,.xpw{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:center;padding-top:clamp(20px,3vw,40px)}
+.tag{display:inline-flex;gap:8px;align-items:center;font:600 15px var(--hud);color:var(--acc2);margin-bottom:14px}
+.tag i{width:10px;height:10px;border-radius:50%;background:#5ee39a;box-shadow:0 0 0 4px rgba(94,227,154,.18)}
+.hero .lead{font-size:18px;color:var(--muted);margin:16px 0 22px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.sample{font-size:13px;color:var(--muted);margin-top:16px;opacity:.85}
+.view{position:relative;height:min(64vh,600px);min-height:340px;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#17505a 0,#0a262b 70%)}
+.view canvas{display:block;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
+.view canvas:active{cursor:grabbing}
+.corner{position:absolute;width:26px;height:26px;border:3px solid var(--acc);pointer-events:none}
+.c1{top:10px;left:10px;border-right:0;border-bottom:0}.c2{top:10px;right:10px;border-left:0;border-bottom:0}
+.c3{bottom:10px;left:10px;border-right:0;border-top:0}.c4{bottom:10px;right:10px;border-left:0;border-top:0}
+.hudtop{position:absolute;top:18px;left:46px;right:46px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;font:600 14px var(--hud)}
+.hudtop span{background:rgba(8,33,38,.75);padding:4px 10px;border-radius:4px}
+#pname{color:var(--acc2)}
+.modes{position:absolute;left:12px;right:12px;bottom:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.modes button{min-height:40px;padding:0 12px;font-size:14px;background:rgba(8,33,38,.85)}
+.modes button.on{border-color:var(--acc);color:var(--acc2)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;padding:0;justify-content:center;background:rgba(8,33,38,.8);font-size:22px}
+.arrow:hover{transform:translateY(-50%) scale(1.06)}
+#prev{left:12px}#next{right:12px}
+.msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font:600 17px var(--hud);color:var(--muted);pointer-events:none}
+.up{position:absolute;top:52px;right:14px}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.up label{font:600 14px var(--hud);background:rgba(8,33,38,.85);border:2px dashed var(--acc);color:var(--ink);border-radius:6px;padding:9px 12px;cursor:pointer;display:block;min-height:40px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.view{height:56vh}}
+
+/* section heads */
+.sh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:26px;border-bottom:2px solid var(--line);padding-bottom:14px}
+.sh small{display:block;font:600 16px var(--hud);color:var(--acc);margin-bottom:6px}
+.sh p{color:var(--muted);margin:0}
+
+/* character card */
+.char{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:22px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:22px}
+.portrait{aspect-ratio:1;border-radius:8px;background:repeating-linear-gradient(45deg,#14434b 0 12px,#103a41 12px 24px);display:grid;place-items:center;text-align:center;color:var(--muted);font:600 15px var(--hud);margin-bottom:14px;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0}
+dt{color:var(--muted)}dd{margin:0;font-weight:500}
+.attr{display:grid;gap:14px}
+.attr div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;gap:10px;align-items:center;font:600 15px var(--hud)}
+.attr s{text-decoration:none;height:10px;background:var(--bg2);border-radius:5px;overflow:hidden}
+.attr s i{display:block;height:100%;background:var(--acc)}
+.attr b{text-align:right;color:var(--acc2)}
+@media(max-width:960px){.char{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.char .bio{grid-column:1/-1;order:-1}}
+@media(max-width:600px){.char{grid-template-columns:minmax(0,1fr)}}
+
+/* inventory */
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;perspective:900px}
+.item{background:var(--panel);border:2px solid var(--line);border-radius:10px;overflow:hidden;transform-style:preserve-3d;transition:transform .15s,border-color .15s;display:flex;flex-direction:column}
+.item:hover{border-color:var(--acc)}
+.thumb{aspect-ratio:4/3;background:radial-gradient(ellipse at 50% 70%,#1a5662,#0a262b 75%);display:grid;place-items:center;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.rar{position:absolute;top:10px;left:10px;font:600 13px var(--hud);padding:3px 8px;border-radius:4px;background:var(--bg2)}
+.item .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.item p{color:var(--muted);font-size:15px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--muted)}
+.item button{margin-top:auto;align-self:flex-start}
+
+/* skills */
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.branch h3{display:flex;justify-content:space-between;margin-bottom:16px}
+.branch h3 span{color:var(--acc2);font-size:15px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;margin-bottom:14px}
+.sk b{font-weight:500}.sk em{font:600 14px var(--hud);color:var(--acc2);font-style:normal}
+.pips{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.pips i{height:9px;border-radius:2px;background:var(--bg2)}
+.pips i.f{background:var(--acc)}
+
+/* quest log */
+.log{display:grid;gap:14px;position:relative}
+.q{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start}
+.q time{font:600 16px var(--hud);color:var(--acc2);padding-top:22px}
+.q .card{position:relative}
+.q .card::before{content:"";position:absolute;left:-15px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--bg)}
+.q h3{margin-bottom:4px}
+.q .who{color:var(--muted);margin-bottom:8px}
+.q ul{margin:0;padding-left:20px;color:var(--ink)}
+.done{font:600 13px var(--hud);color:#5ee39a}
+@media(max-width:640px){.q{grid-template-columns:minmax(0,1fr);gap:4px}.q time{padding-top:0}.q .card::before{display:none}}
+
+/* contact */
+.join{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:26px;align-items:center}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.links a{justify-content:flex-start}
+.mail{font:700 clamp(22px,3vw,32px) var(--hud);color:var(--acc2);word-break:break-all;margin:10px 0 16px}
+@media(max-width:820px){.join{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:2px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--panel);border:2px solid var(--acc2);border-radius:10px;padding:12px 18px;display:flex;gap:12px;align-items:center;z-index:40;transition:transform .35s;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100% - 32px)}
+.toast.show{transform:translate(-50%,0)}
+.toast .star{width:34px;height:34px;flex:none;background:var(--acc2);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.toast b{font-family:var(--hud);display:block}
+/* ===== HUD restyle (v2) ===== */
+:root{--line2:#2f6b75;--fill:#0d2d33;--glow:rgba(255,106,61,.45);
+ --brk:linear-gradient(var(--acc),var(--acc)) 0 0/14px 2px,linear-gradient(var(--acc),var(--acc)) 0 0/2px 14px,linear-gradient(var(--acc),var(--acc)) 100% 0/14px 2px,linear-gradient(var(--acc),var(--acc)) 100% 0/2px 14px,linear-gradient(var(--acc),var(--acc)) 0 100%/14px 2px,linear-gradient(var(--acc),var(--acc)) 0 100%/2px 14px,linear-gradient(var(--acc),var(--acc)) 100% 100%/14px 2px,linear-gradient(var(--acc),var(--acc)) 100% 100%/2px 14px;
+ --ch:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='264' height='264'%3E%3Cpath d='M66 56v20M56 66h20M198 186v14M191 193h14' stroke='%232f6b75' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"),linear-gradient(var(--bg2) 1px,transparent 1px),linear-gradient(90deg,var(--bg2) 1px,transparent 1px);background-size:264px 264px,44px 44px,44px 44px}
+header{background:linear-gradient(rgba(8,33,38,.96),rgba(8,33,38,.82));border:0;padding:8px max(1.5vw,8px) 6px}
+.hud{position:relative;isolation:isolate;max-width:1300px;padding:12px clamp(16px,2.4vw,34px) 16px}
+.hud::before,.hud::after{content:"";position:absolute;z-index:-2;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,42% 100%,calc(42% - 12px) calc(100% - 8px),18px calc(100% - 8px),0 calc(100% - 26px));inset:0;background:linear-gradient(90deg,#4a9aa5,#2a5f68 30%,#2a5f68 70%,#4a9aa5)}
+.hud::after{z-index:-1;inset:2px;background:linear-gradient(180deg,#123f47,#0b2b31)}
+.hatch{position:absolute;height:7px;width:120px;bottom:12px;background:repeating-linear-gradient(-60deg,#3f8c97 0 2px,transparent 2px 7px);pointer-events:none}
+.h1{left:44%}.h2{right:70px;width:70px;bottom:auto;top:10px}
+.clock{position:absolute;top:6px;right:16px;font:500 13px var(--hud);color:var(--muted);pointer-events:none}
+.hexw{filter:drop-shadow(0 0 8px var(--glow));flex:none}
+.hex{width:54px;height:60px;position:relative;background:var(--acc);color:var(--acc)}
+.hex::before{content:"";position:absolute;inset:3px;background:linear-gradient(#3a1d12,#20120c);clip-path:inherit}
+.hex span{position:relative;font:700 19px var(--hud)}
+.me b{font-size:clamp(17px,1.6vw,22px)}
+#hudlvl{font-size:15px!important}
+.xp{width:clamp(140px,16vw,240px);height:11px;border:1.5px solid var(--line2);border-radius:6px;background:#06191c;padding:1.5px;margin-top:7px}
+.xp i{border-radius:4px;box-shadow:0 0 10px var(--glow)}
+nav{padding:7px 4px;gap:10px}
+nav a{border:2px solid var(--line2);background:rgba(13,45,51,.85);color:var(--ink);border-radius:5px;padding:8px 14px;font-size:clamp(15px,1.3vw,18px);position:relative;gap:10px}
+nav a:hover{border-color:#4a9aa5}
+nav a kbd{display:inline-grid;place-items:center;width:25px;height:25px;border:1.5px solid var(--line2);border-bottom-width:1.5px;border-radius:3px;padding:0;font-size:14px}
+nav a.on{border-color:var(--acc);box-shadow:0 0 16px var(--glow),inset 0 0 14px rgba(255,106,61,.16)}
+nav a.on::before{content:"";position:absolute;inset:-6px;background:var(--brk);background-repeat:no-repeat;pointer-events:none}
+nav a.on kbd{border-color:var(--acc);color:var(--acc)}
+@media(max-width:820px){.hatch,.clock{display:none}nav{padding:6px 6px}}
+.tag{border:1.5px solid rgba(94,227,154,.55);background:rgba(94,227,154,.08);border-radius:999px;padding:6px 16px;color:#82f0b2;box-shadow:0 0 14px rgba(94,227,154,.15)}
+.btn,.row button,.join .row button{clip-path:var(--ch);border-radius:0;border-width:2px;border-color:var(--line2);background:rgba(13,45,51,.9);background-image:var(--brk);background-repeat:no-repeat;min-height:52px;padding:0 24px;font-size:18px}
+.btn.pri,.row button.pri{background-color:var(--acc);background-image:linear-gradient(180deg,#ff9160,#f2521d);border-color:#ffa47d;color:#2a1006;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.18)}
+.btn:hover,.row button:hover{border-color:var(--acc);transform:translateY(-1px)}
+.pri::after{content:"›";font-size:24px;line-height:0;margin-left:2px}
+.card,.item{clip-path:var(--ch);border-color:var(--line2);border-radius:0}
+.q .card{clip-path:none;border-radius:8px}
+.item:hover{border-color:var(--acc)}
+.view{border:2px solid var(--line2);border-radius:6px;height:min(68vh,640px);background:radial-gradient(ellipse at 50% 72%,#195863 0,#0c2d33 45%,#071c20 85%);box-shadow:inset 0 0 70px rgba(0,0,0,.55),0 24px 60px rgba(0,0,0,.35)}
+.corner{width:34px;height:34px;filter:drop-shadow(0 0 5px var(--glow))}
+.c1{top:14px;left:14px}.c2{top:14px;right:14px}.c3{bottom:14px;left:14px}.c4{bottom:14px;right:14px}
+.rul{position:absolute;pointer-events:none;opacity:.8}
+.rt{top:18px;left:50%;transform:translateX(-50%);width:32%;height:16px;background:repeating-linear-gradient(90deg,rgba(168,196,193,.55) 0 1px,transparent 1px 7px) 0 100%/100% 6px no-repeat,repeating-linear-gradient(90deg,rgba(190,216,213,.9) 0 2px,transparent 2px 49px) 0 100%/100% 14px no-repeat}
+.rt::after{content:"";position:absolute;left:62%;top:-4px;width:6px;height:6px;border-radius:50%;background:var(--acc2);box-shadow:0 0 8px var(--acc2)}
+.rl,.rr{top:24%;height:52%;width:14px;background:repeating-linear-gradient(0deg,rgba(168,196,193,.5) 0 1px,transparent 1px 8px) 0 0/7px 100% no-repeat,repeating-linear-gradient(0deg,rgba(190,216,213,.85) 0 2px,transparent 2px 48px) 0 0/14px 100% no-repeat}
+.rl{left:16px}.rr{right:16px;transform:scaleX(-1)}
+.hudtop{top:24px;left:58px;right:58px}
+.hudtop span{border:1.5px solid var(--line2);background:rgba(7,28,32,.85);padding:8px 14px;border-radius:4px;font-size:16px;color:var(--ink)}
+.up{top:80px;right:58px}
+.up label{background:rgba(42,22,14,.85);padding:10px 16px;font-size:15px;box-shadow:0 0 14px rgba(255,106,61,.25)}
+.arrow{width:50px;height:62px;border:1.5px solid var(--line2);border-radius:6px;background:rgba(7,28,32,.8);font-size:30px;color:var(--ink)}
+#prev{left:30px}#next{right:30px}
+.modes{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);bottom:18px;background:rgba(7,28,32,.85);border:1.5px solid var(--line2);border-radius:6px;padding:6px;gap:8px}
+.modes button{border:1.5px solid var(--line2);border-radius:4px;background:rgba(13,45,51,.95);min-height:42px;padding:0 16px;font-size:16px}
+.modes button.on{border-color:var(--acc);background:rgba(255,106,61,.2);color:#ffe0d2;box-shadow:0 0 12px var(--glow)}
+.fps{position:absolute;left:58px;top:76px;font:500 14px var(--hud);color:var(--muted);pointer-events:none}
+@media(max-width:700px){.fps{display:none}}
+@media(max-width:700px){.rl,.rr,.rt{display:none}.hudtop{left:22px;right:22px}.up{right:22px;top:72px}#prev{left:12px}#next{right:12px}.modes button{padding:0 10px;font-size:14px}.view{height:62vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="hud">
+  <a class="me" href="#basla" aria-label="Başa dön">
+   <div class="hexw"><div class="hex"><span id="ini">KÜ</span></div></div>
+   <div><b id="hudname">Kıvanç Ünver</b><span style="font:500 13px var(--hud);color:var(--muted)" id="hudlvl">Sv. 7 · 3D Game Artist</span>
+   <div class="xpw"><div class="xp" title="Gezinti ilerlemesi"><i id="xp" style="width:70%"></i></div></div></div>
+  </a>
+  <nav id="nav">
+   <a href="#karakter"><kbd>1</kbd>Hakkımda</a>
+   <a href="#envanter"><kbd>2</kbd>İşler</a>
+   <a href="#yetenek"><kbd>3</kbd>Yetenekler</a>
+   <a href="#gunluk"><kbd>4</kbd>Deneyim</a>
+   <a href="#iletisim"><kbd>5</kbd>İletişim</a>
+  </nav>
+  <i class="hatch h1"></i><i class="hatch h2"></i><span class="clock" id="clock"></span>
+ </div>
+</header>
+
+<main>
+<section class="band" id="basla">
+ <div class="wrap hero">
+  <div>
+   <div class="tag"><i></i><span id="status">Yeni projelere açık</span></div>
+   <h1 id="name">Kıvanç Ünver</h1>
+   <h2 style="font-size:clamp(22px,2.6vw,30px);color:var(--acc);margin-top:8px" id="title">3D Game Artist</h2>
+   <p class="lead" id="tagline">Bağımsız oyun geliştiricisiyim. 3D modelden level tasarımına, oyun tasarımından motor içi kuruluma kadar oyunun her katmanında çalışıyorum. Sağdaki sahneyi sürükleyip döndür, işlerimi envanterde gez.</p>
+   <div class="row">
+    <a class="btn pri" href="#envanter">Envanteri aç</a>
+    <a class="btn" href="#iletisim">Takıma davet et</a>
+   </div>
+   <p class="sample">Projeler, yıllar ve seviyeler örnek içerik, kendi işlerinle değiştirilecek.</p>
+  </div>
+  <div class="view" id="view">
+   <div class="msg" id="vmsg">3D sahne yükleniyor…</div>
+   <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+   <i class="rul rt"></i><i class="rul rl"></i><i class="rul rr"></i><div class="fps" id="fps">LOD 0 | -- FPS</div>
+   <div class="hudtop"><span id="pname">Model</span><span id="tris">0 üçgen</span></div>
+   <div class="up"><input type="file" id="glb" accept=".glb,.gltf"><label for="glb">Kendi .glb modelini yükle</label></div>
+   <button class="arrow" id="prev" aria-label="Önceki model">‹</button>
+   <button class="arrow" id="next" aria-label="Sonraki model">›</button>
+   <div class="modes" id="modes">
+    <button data-m="shaded" class="on">Gölgeli</button>
+    <button data-m="clay">Kil</button>
+    <button data-m="wire">Tel kafes</button>
+    <button data-m="normal">Normal</button>
+    <button data-m="spin" aria-pressed="true">Döndür</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="karakter">
+ <div class="wrap">
+  <div class="sh"><div><small>Hakkımda</small><h2>Karakter kartı</h2></div><p>Kim olduğum, nerede çalıştığım ve güçlü yanlarım.</p></div>
+  <div class="char">
+   <div class="card">
+    <div class="portrait" id="portrait">Fotoğrafın ya da avatarın buraya</div>
+    <dl id="facts"></dl>
+   </div>
+   <div class="card bio">
+    <h3 style="margin-bottom:12px">Hikâye</h3>
+    <div id="bio"></div>
+   </div>
+   <div class="card">
+    <h3 style="margin-bottom:16px">Nitelikler</h3>
+    <div class="attr" id="attr"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="envanter">
+ <div class="wrap">
+  <div class="sh"><div><small>İşler</small><h2>Envanter</h2></div><p>Bir işe tıkla, yukarıdaki sahnede 3D olarak açılsın.</p></div>
+  <div class="inv" id="inv"></div>
+ </div>
+</section>
+
+<section class="band dark" id="yetenek">
+ <div class="wrap">
+  <div class="sh"><div><small>Yetenekler</small><h2>Yetenek ağacı</h2></div><p>Her dal bir uzmanlık, her kutu bir seviye.</p></div>
+  <div class="tree" id="tree"></div>
+ </div>
+</section>
+
+<section class="band" id="gunluk">
+ <div class="wrap">
+  <div class="sh"><div><small>Deneyim</small><h2>Görev günlüğü</h2></div><p>Tamamlanan ve devam eden görevler, en yenisi üstte.</p></div>
+  <div class="log" id="log"></div>
+ </div>
+</section>
+
+<section class="band dark" id="iletisim">
+ <div class="wrap join">
+  <div>
+   <small style="font:600 16px var(--hud);color:var(--acc)">İletişim</small>
+   <h2>Takımına kat</h2>
+   <p style="color:var(--muted);margin-top:12px">Serbest iş, stüdyo pozisyonu ya da ortak bir oyun projesi için yaz. Genelde bir gün içinde dönerim.</p>
+   <div class="mail" id="mail">kivanc.unver@outlook.com</div>
+   <div class="row"><button class="pri" id="copy">E-postayı kopyala</button><a class="btn" id="cv" href="#">CV indir (PDF)</a></div>
+  </div>
+  <div class="links" id="links"></div>
+ </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:22px">
+ <div class="wrap"><span id="foot">© Kıvanç Ünver</span><span>Sahneyi sürükle, yakınlaştır, modeli incele.</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><div class="star"></div><div><b id="tt">Başarım açıldı</b><span id="ts"></span></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+/* ================================================================
+   BURAYI DÜZENLE: tüm site içeriği bu CONFIG nesnesinden gelir.
+   Görsel için:  image: "images/dosya.jpg"
+   3D model için: model: "models/dosya.glb"   (dosyayı models/ klasörüne koy)
+   model yoksa "shape" ile hazır bir yer tutucu çizilir:
+   robot, kristal, agac, sandik, dugum, silah, ada, gemi, kule
+   ================================================================ */
+const CONFIG = {
+  name: "Kıvanç Ünver",
+  initials: "KÜ",
+  title: "3D Game Artist",
+  level: 7,
+  xp: 70,
+  status: "Yeni projelere açık",
+  tagline: "Bağımsız oyun geliştiricisiyim. 3D modelden level tasarımına, oyun tasarımından motor içi kuruluma kadar oyunun her katmanında çalışıyorum. Sağdaki sahneyi sürükleyip döndür, işlerimi envanterde gez.",
+  portrait: "",
+  facts: [["Sınıf","3D Game Artist"],["Deneyim","8 yıl"],["Roller","3D Artist, Level Designer, Game Designer"],["Çalışma","Bağımsız oyun geliştirici"],["Araçlar","Blender, Unity, Gemini, Canva"]],
+  bio: [
+    "Bağımsız bir oyun geliştiricisi olarak oyunlarımın görsel ve oynanış tarafını birlikte kuruyorum: 3D artist, level designer ve game designer şapkalarını aynı anda takıyorum.",
+    "Modelleri Blender'da hazırlayıp Unity'de oyuna taşıyorum. Fikir ve konsept aşamasında Gemini'den, tanıtım görsellerinde Canva'dan yararlanıyorum.",
+    "Buraya hangi tür oyunlar yaptığını ve ne tür iş aradığını bir iki cümleyle ekleyebilirsin."
+  ],
+  attributes: [["3D modelleme",85],["Level design",80],["Game design",75],["Unity",75],["Doku / materyal",70],["Sunum",65]],
+  projects: [
+    {title:"Zırhlı robot karakter", type:"Karakter", year:"2026", rarity:"Efsanevi", tools:["Blender","Unity"], desc:"Oyuna hazır sci-fi karakter. Poligon sayısı, doku çözünürlüğü ve rolünü buraya yaz.", shape:"robot"},
+    {title:"Uçan ada level'ı", type:"Level design", year:"2026", rarity:"Epik", tools:["Blender","Unity"], desc:"Modüler parçalarla kurulmuş, oyuncuyu yukarı taşıyan platform bölümü.", shape:"ada"},
+    {title:"Plazma tüfeği", type:"Silah", year:"2026", rarity:"Epik", tools:["Blender","Unity"], desc:"Birinci şahıs görünüm için detaylı silah modeli.", shape:"silah"},
+    {title:"Keşif gemisi", type:"Araç", year:"2025", rarity:"Nadir", tools:["Blender"], desc:"Düşük poligonlu, oyuncunun kullanabildiği uzay aracı.", shape:"gemi"},
+    {title:"Enerji kristalleri", type:"Prop seti", year:"2025", rarity:"Nadir", tools:["Blender","Unity"], desc:"Parlayan dokulu, toplanabilir oyun objeleri.", shape:"kristal"},
+    {title:"Gözcü kulesi", type:"Ortam", year:"2025", rarity:"Nadir", tools:["Blender","Unity"], desc:"Level'da yön bulmayı sağlayan, uzaktan görünen işaret yapısı.", shape:"kule"},
+    {title:"Stilize orman", type:"Ortam", year:"2025", rarity:"Sıradan", tools:["Blender"], desc:"Düşük poligonlu ağaç ve kaya kiti.", shape:"agac"},
+    {title:"Hazine sandığı", type:"Prop", year:"2024", rarity:"Sıradan", tools:["Blender","Canva"], desc:"Açılma animasyonlu ödül objesi.", shape:"sandik"},
+    {title:"Prosedürel heykel", type:"Çalışma", year:"2024", rarity:"Sıradan", tools:["Blender"], desc:"Parametreyle değişen soyut form denemesi.", shape:"dugum"}
+  ],
+  skills: [
+    {branch:"3D ve oyun motoru", items:[["Blender",8],["Unity",7]]},
+    {branch:"Yapay zekâ ve görsel", items:[["Gemini",7],["Canva",7]]},
+    {branch:"Tasarım rolleri", items:[["3D Art",8],["Level design",8],["Game design",7],["Bağımsız geliştirme",7]]}
+  ],
+  experience: [
+    {when:"Yıl – şimdi", title:"Bağımsız Oyun Geliştiricisi", who:"Kendi oyun projelerim", done:false, points:["3D model, level ve oyun tasarımı","Unity'de oyuna entegrasyon"]},
+    {when:"Yıl – yıl", title:"3D Artist", who:"Proje ya da stüdyo adı", done:true, points:["Karakter, prop ve ortam modelleri"]},
+    {when:"Yıl – yıl", title:"Level & Game Designer", who:"Proje adı", done:true, points:["Bölüm akışı, oynanış kuralları ve denge"]}
+  ],
+  email: "kivanc.unver@outlook.com",
+  cv: "",
+  links: [["ArtStation","https://www.artstation.com/kivancunver"],["LinkedIn","https://www.linkedin.com/in/kivanc-unver"]]
+};
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- fill content ---------- */
+$("#name").textContent = CONFIG.name; $("#hudname").textContent = CONFIG.name;
+$("#ini").textContent = CONFIG.initials; $("#title").textContent = CONFIG.title;
+$("#hudlvl").textContent = "Sv. " + CONFIG.level + " · 3D Game Artist";
+$("#xp").style.width = CONFIG.xp + "%";
+$("#status").textContent = CONFIG.status; $("#tagline").textContent = CONFIG.tagline;
+$("#foot").textContent = "© " + new Date().getFullYear() + " " + CONFIG.name;
+if (CONFIG.portrait) $("#portrait").innerHTML = '<img alt="' + esc(CONFIG.name) + '" src="' + esc(CONFIG.portrait) + '">';
+$("#facts").innerHTML = CONFIG.facts.map(f => "<dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd>").join("");
+$("#bio").innerHTML = CONFIG.bio.map(p => "<p>" + esc(p) + "</p>").join("");
+$("#attr").innerHTML = CONFIG.attributes.map(a => '<div><span>' + esc(a[0]) + '</span><s><i style="width:' + (+a[1]) + '%"></i></s><b>' + (+a[1]) + '</b></div>').join("");
+const rcol = {"Efsanevi":"#ffd166","Epik":"#ff8a65","Nadir":"#7fd3ff","Sıradan":"#a8c4c1"};
+$("#inv").innerHTML = CONFIG.projects.map((p, i) =>
+  '<article class="item" data-i="' + i + '"><div class="thumb" id="th' + i + '"><span class="rar" style="color:' + (rcol[p.rarity] || "#a8c4c1") + '">' + esc(p.rarity) + '</span>' +
+  (p.image ? '<img alt="' + esc(p.title) + '" src="' + esc(p.image) + '">' : '') + '</div>' +
+  '<div class="b"><h3>' + esc(p.title) + '</h3><p>' + esc(p.type) + ' · ' + esc(p.year) + '</p><p>' + esc(p.desc) + '</p>' +
+  '<div class="chips">' + p.tools.map(t => "<span>" + esc(t) + "</span>").join("") + '</div>' +
+  '<button data-open="' + i + '">3D incele</button></div></article>').join("");
+$("#tree").innerHTML = CONFIG.skills.map(b => {
+  const avg = Math.round(b.items.reduce((s, x) => s + x[1], 0) / b.items.length);
+  return '<div class="card branch"><h3>' + esc(b.branch) + '<span>Sv. ' + avg + '</span></h3>' +
+    b.items.map(s => '<div class="sk"><b>' + esc(s[0]) + '</b><em>' + (+s[1]) + '/10</em><div class="pips">' +
+      Array.from({length:10}, (_, k) => '<i class="' + (k < s[1] ? "f" : "") + '"></i>').join("") + '</div></div>').join("") + '</div>';
+}).join("");
+$("#log").innerHTML = CONFIG.experience.map(e =>
+  '<div class="q"><time>' + esc(e.when) + '</time><div class="card"><h3>' + esc(e.title) + '</h3><div class="who">' + esc(e.who) +
+  ' · <span class="' + (e.done ? "done" : "") + '" style="' + (e.done ? "" : "color:var(--acc2);font:600 13px var(--hud)") + '">' + (e.done ? "Tamamlandı" : "Devam ediyor") + '</span></div><ul>' +
+  e.points.map(p => "<li>" + esc(p) + "</li>").join("") + '</ul></div></div>').join("");
+$("#mail").textContent = CONFIG.email;
+if (CONFIG.cv) $("#cv").href = CONFIG.cv; else $("#cv").remove();
+$("#links").innerHTML = CONFIG.links.map(l => '<a class="btn" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>').join("");
+$("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(CONFIG.email); $("#copy").textContent = "Kopyalandı"; }
+  catch (e) { $("#copy").textContent = "Kopyalanamadı, elle seç"; }
+  setTimeout(() => $("#copy").textContent = "E-postayı kopyala", 2200);
+});
+
+const tickClock = () => { const d = new Date(); $("#clock").textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+tickClock(); setInterval(tickClock, 20000);
+
+/* ---------- nav, xp, achievement ---------- */
+const secs = ["karakter","envanter","yetenek","gunluk","iletisim"];
+const seen = new Set();
+const links = [...document.querySelectorAll("#nav a")];
+function toast(t, s) { $("#tt").textContent = t; $("#ts").textContent = s; const el = $("#toast"); el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 4200); }
+const secObs = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    const id = e.target.id;
+    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
+    if (secs.includes(id) && !seen.has(id)) {
+      seen.add(id);
+      if (seen.size === secs.length) toast("Başarım açıldı: Kâşif", "Tüm bölümleri gezdin.");
+    }
+  }
+}, {rootMargin: "-45% 0px -50% 0px"});
+document.querySelectorAll("main section").forEach(s => secObs.observe(s));
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const n = +e.key; if (n >= 1 && n <= 5) document.getElementById(secs[n - 1]).scrollIntoView();
+});
+document.querySelectorAll(".item").forEach(c => {
+  c.addEventListener("pointermove", e => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || e.pointerType !== "mouse") return;
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = "rotateY(" + (x * 10) + "deg) rotateX(" + (-y * 10) + "deg) translateZ(6px)";
+  });
+  c.addEventListener("pointerleave", () => c.style.transform = "");
+});
+
+/* ---------- 3D scene ---------- */
+const view = $("#view"), vmsg = $("#vmsg");
+if (!window.THREE) { vmsg.textContent = "3D kütüphanesi yüklenemedi. Sayfayı yenilemeyi dene."; }
+else try {
+  const T = THREE;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const small = innerWidth < 700;
+  const renderer = new T.WebGLRenderer({antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.shadowMap.enabled = !small;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  view.prepend(renderer.domElement);
+
+  const scene = new T.Scene();
+  scene.fog = new T.Fog(0x0a262b, 12, 30);
+  const cam = new T.PerspectiveCamera(40, 1, .1, 100);
+  cam.position.set(5.8, 3.1, 8.3);
+  const ctl = new T.OrbitControls(cam, renderer.domElement);
+  ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 3.5; ctl.maxDistance = 14;
+  ctl.maxPolarAngle = Math.PI * .52; ctl.target.set(0, .45, 0);
+
+  function lights(s) {
+    s.add(new T.HemisphereLight(0xcff7f2, 0x10343a, .75));
+    const d = new T.DirectionalLight(0xfff1dc, 1.25); d.position.set(4, 7, 3); d.castShadow = true;
+    d.shadow.mapSize.set(1024, 1024); Object.assign(d.shadow.camera, {left:-3.8, right:3.8, top:3.8, bottom:-3.8}); d.shadow.bias = -.0006; d.shadow.normalBias = .02;
+    s.add(d);
+    const rim = new T.PointLight(0xff6a3d, 1.1, 12); rim.position.set(-3, 2.5, -3); s.add(rim);
+  }
+  lights(scene);
+
+  // ---------- environment light for metal reflections ----------
+  renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
+  try {
+    const pmrem = new T.PMREMGenerator(renderer), es = new T.Scene();
+    es.add(new T.Mesh(new T.BoxGeometry(20, 12, 20), new T.MeshBasicMaterial({color:0x0e3036, side:T.BackSide})));
+    const panel = (c, s, x, y, z, w, h) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(s), side:T.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); };
+    panel(0xfff1dc, 5, 0, 5.8, 0, 8, 5); panel(0x63e6e2, 3, -9.5, 2, 3, 7, 3); panel(0xff6a3d, 2.5, 8, 1, -6, 5, 2); panel(0xffffff, 1.6, 3, 2, 9.5, 7, 2);
+    scene.environment = pmrem.fromScene(es, .04).texture; pmrem.dispose();
+  } catch (e) {}
+
+  // ---------- procedural textures ----------
+  function canvasTex(w, h, draw, srgb) {
+    const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
+    const t = new T.CanvasTexture(c); if (srgb) t.encoding = T.sRGBEncoding;
+    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.wrapS = t.wrapT = T.RepeatWrapping; return t;
+  }
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  function panelDraw(g, w, h) {
+    seed = 7; g.fillStyle = "#8f8f8f"; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 3000; i++) { const v = 110 + rnd() * 60 | 0; g.fillStyle = "rgba(" + v + "," + v + "," + v + ",.22)"; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
+    for (let i = 0; i < 40; i++) { g.fillStyle = "rgba(60,60,60,.08)"; g.fillRect(rnd() * w, rnd() * h, 30 + rnd() * 90, 2 + rnd() * 6); }
+    g.strokeStyle = "#383838"; g.lineWidth = 3;
+    (function cut(x, y, ww, hh, d) {
+      if (d > 2 || ww < 70 || hh < 70) {
+        g.strokeRect(x + 3, y + 3, ww - 6, hh - 6); g.fillStyle = "#d0d0d0";
+        for (const [px, py] of [[x + 11, y + 11], [x + ww - 11, y + 11], [x + 11, y + hh - 11], [x + ww - 11, y + hh - 11]]) { g.beginPath(); g.arc(px, py, 3, 0, 7); g.fill(); }
+        return;
+      }
+      if (rnd() > .5) { const s = ww * (.3 + rnd() * .4); cut(x, y, s, hh, d + 1); cut(x + s, y, ww - s, hh, d + 1); }
+      else { const s = hh * (.3 + rnd() * .4); cut(x, y, ww, s, d + 1); cut(x, y + s, ww, hh - s, d + 1); }
+    })(0, 0, w, h, 0);
+  }
+  const metalTex = canvasTex(512, 512, panelDraw, true), bumpTex = canvasTex(512, 512, panelDraw, false);
+  const hazTex = canvasTex(256, 64, (g, w, h) => { g.fillStyle = "#e8b54a"; g.fillRect(0, 0, w, h); g.fillStyle = "#1c1c1c"; for (let x = -h; x < w + h; x += 32) { g.beginPath(); g.moveTo(x, h); g.lineTo(x + 16, h); g.lineTo(x + 16 + h, 0); g.lineTo(x + h, 0); g.fill(); } }, true);
+  const S = (o) => new T.MeshStandardMaterial(o);
+  const pmat = {
+    steel: S({color:0xb7bec2, map:metalTex, bumpMap:bumpTex, bumpScale:.03, metalness:.85, roughness:.4}),
+    dark: S({color:0x5d6870, map:metalTex, bumpMap:bumpTex, bumpScale:.025, metalness:.8, roughness:.48}),
+    black: S({color:0x1a2125, metalness:.6, roughness:.62}),
+    chrome: S({color:0xe6ecee, metalness:1, roughness:.16}),
+    copper: S({color:0xc8743a, metalness:.9, roughness:.34}),
+    hazard: S({map:hazTex, metalness:.3, roughness:.6}),
+    orange: S({color:0xff7a45, emissive:0xff5a1f, emissiveIntensity:2}),
+    cyan: S({color:0x7ff0ec, emissive:0x2ad8d8, emissiveIntensity:1.6})
+  };
+  pmat.steelDS = pmat.steel.clone(); pmat.steelDS.side = T.DoubleSide;
+  pmat.darkDS = pmat.dark.clone(); pmat.darkDS.side = T.DoubleSide;
+
+  // ---------- sci-fi capsule platform (walkable top at y = 0) ----------
+  const P = new T.Group();
+  function add(geo, mat, x, y, z, ry, rx, rz, parent) { const m = new T.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); m.rotation.set(rx || 0, ry || 0, rz || 0); (parent || P).add(m); return m; }
+  const Bx = (w, h, d) => new T.BoxGeometry(w, h, d), Cy = (rt, rb, h, s, open) => new T.CylinderGeometry(rt, rb, h, s || 16, 1, !!open);
+  const AP = Math.cos(Math.PI / 6), V = k => k * Math.PI / 3, F = k => k * Math.PI / 3 + Math.PI / 6;
+  function band(ri, ro, y0, h, mat) { add(new T.LatheGeometry([new T.Vector2(ri, y0), new T.Vector2(ri, y0 + h), new T.Vector2(ro, y0 + h), new T.Vector2(ro, y0)], 72), mat); }
+  function strut(a, b, r, mat, parent, seg) {
+    const A = new T.Vector3(a[0], a[1], a[2]), B = new T.Vector3(b[0], b[1], b[2]), d = B.clone().sub(A), L = d.length();
+    const m = new T.Mesh(Cy(r, r, L, seg || 12), mat); m.position.copy(A).add(B).multiplyScalar(.5);
+    m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); (parent || P).add(m); return m;
+  }
+  const ring = (ri, ro, y, mat, seg) => add(new T.RingGeometry(ri, ro, seg || 72), mat, 0, y, 0, 0, -Math.PI / 2);
+
+  // deck
+  add(Cy(2.22, 2.22, .14, 6), pmat.steel, 0, -.07);
+  add(Cy(1.32, 1.32, .012, 72), pmat.dark, 0, .006);
+  band(1.6, 1.94, 0, .05, pmat.steelDS);
+  ring(1.75, 1.785, .052, pmat.cyan);
+  band(.86, 1.06, .012, .022, pmat.darkDS);
+  ring(1.1, 1.13, .014, pmat.orange);
+  add(Cy(.6, .62, .03, 48), pmat.steel, 0, .015);
+  ring(.6, .645, .032, pmat.orange); ring(.3, .325, .032, pmat.cyan);
+  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; add(Bx(.03, .012, .3), pmat.black, Math.sin(a) * 1.77, .055, Math.cos(a) * 1.77, a); }
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; add(Bx(.025, .01, .18), pmat.black, Math.sin(a) * .96, .035, Math.cos(a) * .96, a); }
+  for (let i = 0; i < 12; i++) { const a = (i + .5) / 12 * Math.PI * 2; add(Bx(.07, .02, .045), pmat.orange, Math.sin(a) * 1.68, .058, Math.cos(a) * 1.68, a); }
+
+  for (let k = 0; k < 6; k++) {
+    // rim plates along each hex edge
+    const f = F(k), rf = 2.11 * AP;
+    const e = new T.Group(); e.rotation.y = f; P.add(e);
+    add(Bx(1.55, .13, .22), pmat.steel, 0, .045, rf, 0, 0, 0, e);
+    add(Bx(.6, .02, .08), pmat.black, 0, .112, rf, 0, 0, 0, e);
+    for (const x of [-.48, .48]) add(Bx(.08, .03, .07), pmat.orange, x, .116, rf, 0, 0, 0, e);
+    for (const x of [-.2, 0, .2]) add(Bx(.03, .02, .16), pmat.black, x + (x ? 0 : .0001), .112, rf - .01, 0, 0, 0, e);
+
+    // side wall face: frame, vent grille, small side grilles, rivets
+    const wf = 2.16 * AP + .012, w = new T.Group(); w.rotation.y = f; P.add(w);
+    add(Bx(1.3, .3, .06), pmat.steel, 0, -.32, wf, 0, 0, 0, w);
+    add(Bx(1.08, .21, .03), pmat.black, 0, -.32, wf + .02, 0, 0, 0, w);
+    for (let i = 0; i < 13; i++) add(Bx(.045, .19, .04), pmat.dark, -.48 + i * .08, -.32, wf + .03, 0, 0, 0, w);
+    add(Bx(.46, .05, .02), pmat.orange, 0, -.13, wf + .01, 0, 0, 0, w);
+    for (const s of [-1, 1]) {
+      add(Bx(.2, .26, .05), pmat.dark, s * .82, -.32, wf, 0, 0, 0, w);
+      for (let j = 0; j < 4; j++) add(Bx(.16, .025, .06), pmat.black, s * .82, -.41 + j * .06, wf + .005, 0, 0, 0, w);
+      for (const y of [-.2, -.44]) add(Cy(.016, .016, .02, 8), pmat.chrome, s * .6, y, wf + .035, 0, Math.PI / 2, 0, w);
+    }
+
+    // lower machinery bay
+    const lf = 1.82 * AP + .02, l = new T.Group(); l.rotation.y = f; P.add(l);
+    add(Cy(.05, .05, 1.35, 12), k % 2 ? pmat.copper : pmat.dark, 0, -.63, lf + .06, 0, 0, Math.PI / 2, l);
+    for (const x of [-.45, 0, .45]) add(Cy(.066, .066, .05, 12), pmat.chrome, x, -.63, lf + .06, 0, 0, Math.PI / 2, l);
+    add(Cy(.034, .034, 1.2, 10), pmat.dark, 0, -.77, lf + .05, 0, 0, Math.PI / 2, l);
+    add(Bx(.2, .15, .12), pmat.dark, -.58, -.72, lf + .02, 0, 0, 0, l);
+    add(Bx(.13, .06, .02), pmat.cyan, .55, -.6, lf + .03, 0, 0, 0, l);
+    if (k % 2 === 0) add(Bx(.52, .06, .02), pmat.hazard, 0, -.83, lf + .06, 0, 0, 0, l);
+
+    // corner: cap, bracket, hydraulic leg, foot
+    const c = new T.Group(); c.rotation.y = V(k); P.add(c);
+    add(Cy(.24, .27, .17, 6), pmat.dark, 0, .06, 2.14, 0, 0, 0, c);
+    add(Cy(.1, .1, .03, 6), pmat.orange, 0, .155, 2.14, 0, 0, 0, c);
+    for (const x of [-.12, .12]) add(Cy(.018, .018, .02, 8), pmat.chrome, x, .15, 2.06, 0, 0, 0, c);
+    add(Bx(.36, .4, .3), pmat.steel, 0, -.3, 2.22, 0, 0, 0, c);
+    add(Bx(.14, .03, .02), pmat.orange, 0, -.2, 2.375, 0, 0, 0, c);
+    for (const s of [-1, 1]) add(Bx(.07, .44, .09), pmat.dark, s * .21, -.24, 2.3, 0, .28, 0, c);
+    add(Cy(.085, .085, .46, 14), pmat.chrome, 0, -.4, 2.42, 0, 0, Math.PI / 2, c);
+    strut([0, -.4, 2.42], [0, -.72, 2.62], .09, pmat.dark, c);
+    strut([0, -.66, 2.58], [0, -.92, 2.76], .045, pmat.chrome, c);
+    strut([.13, -.3, 2.36], [.1, -.7, 2.6], .02, pmat.copper, c, 8);
+    add(Cy(.07, .07, .3, 12), pmat.chrome, 0, -.92, 2.78, 0, 0, Math.PI / 2, c);
+    add(Bx(.44, .07, .4), pmat.dark, 0, -.97, 2.82, 0, 0, 0, c);
+    add(Bx(.3, .02, .26), pmat.black, 0, -.93, 2.82, 0, 0, 0, c);
+    strut([0, -.82, 1.86], [0, -.93, 2.66], .04, pmat.dark, c);
+  }
+  // body tiers
+  add(Cy(2.2, 2.12, .4, 6), pmat.dark, 0, -.34);
+  add(Cy(1.84, 1.8, .32, 6), pmat.black, 0, -.7);
+  add(Cy(2.06, 2.16, .1, 6), pmat.dark, 0, -.91);
+  add(new T.TorusGeometry(1.92, .045, 8, 64), pmat.copper, 0, -.8, 0, 0, Math.PI / 2);
+
+  function mergeByMat(root) {
+    root.updateMatrixWorld(true);
+    const buckets = new Map();
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      let g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); if (g.index) g = g.toNonIndexed();
+      if (!buckets.has(o.material)) buckets.set(o.material, []);
+      buckets.get(o.material).push(g);
+    });
+    const out = new T.Group();
+    buckets.forEach((list, mat) => {
+      const n = list.reduce((s, g) => s + g.attributes.position.count, 0), geo = new T.BufferGeometry();
+      for (const [name, size] of [["position", 3], ["normal", 3], ["uv", 2]]) {
+        const arr = new Float32Array(n * size); let off = 0;
+        for (const g of list) { const a = g.attributes[name]; if (a) arr.set(a.array, off); off += g.attributes.position.count * size; }
+        geo.setAttribute(name, new T.BufferAttribute(arr, size));
+      }
+      geo.computeBoundingSphere();
+      const m = new T.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; out.add(m);
+      list.forEach(g => g.dispose());
+    });
+    return out;
+  }
+  const ped = mergeByMat(P);
+  P.traverse(o => o.geometry && o.geometry.dispose());
+  scene.add(ped);
+
+  // hologram scan ring + halo
+  const scanMat = new T.MeshBasicMaterial({color:0x63e6e2, transparent:true, opacity:.25, side:T.DoubleSide, depthWrite:false});
+  const scan = new T.Mesh(new T.CylinderGeometry(1.5, 1.5, .05, 6, 1, true), scanMat); scene.add(scan);
+  const halo = new T.Mesh(new T.CircleGeometry(1.3, 72), new T.MeshBasicMaterial({color:0x2ad0d0, transparent:true, opacity:.1, depthWrite:false}));
+  halo.rotation.x = -Math.PI / 2; halo.position.y = .014; scene.add(halo);
+  let pt = 0;
+  function animPed(dt) {
+    pt += dt;
+    pmat.cyan.emissiveIntensity = 1.3 + .5 * Math.sin(pt * 2.2);
+    pmat.orange.emissiveIntensity = 1.8 + .4 * Math.sin(pt * 1.3 + 1);
+    if (reduce) { scan.visible = false; return; }
+    const u = (pt * .32) % 1; scan.position.y = .06 + u * 2.7; scanMat.opacity = .32 * (1 - u);
+  }
+  const grid = new T.GridHelper(40, 40, 0x2c8590, 0x16474f); grid.position.y = -1.0;
+  grid.material.transparent = true; grid.material.opacity = .7; scene.add(grid);
+
+  // floating particles
+  const pg = new T.BufferGeometry(), N = small ? 120 : 240, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { const r = 2.5 + Math.random() * 5, a = Math.random() * 6.283; pos[i*3] = Math.cos(a) * r; pos[i*3+1] = Math.random() * 5; pos[i*3+2] = Math.sin(a) * r; }
+  pg.setAttribute("position", new T.BufferAttribute(pos, 3));
+  const dust = new T.Points(pg, new T.PointsMaterial({color:0xffd166, size:.05, transparent:true, opacity:.7}));
+  scene.add(dust);
+
+  // placeholder models
+  const M = (c, o) => new T.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:.15, flatShading:true}, o || {}));
+  const box = (w, h, d, m, x, y, z) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), m); b.position.set(x, y, z); return b; };
+  const shapes = {
+    robot() {
+      const g = new T.Group(), armor = M(0xd8dee2, {metalness:.6, roughness:.35}), dark = M(0x2b3238, {metalness:.5}), vis = M(0xff6a3d, {emissive:0xff6a3d, emissiveIntensity:.9});
+      g.add(box(.9, 1.0, .6, armor, 0, 1.55, 0), box(.7, .25, .5, dark, 0, 1.0, 0), box(.55, .5, .55, armor, 0, 2.35, 0), box(.42, .12, .05, vis, 0, 2.38, .28));
+      for (const s of [-1, 1]) {
+        g.add(box(.32, .32, .4, armor, s * .65, 1.9, 0), box(.2, .75, .22, dark, s * .66, 1.45, 0), box(.25, .25, .28, armor, s * .66, .98, .02));
+        g.add(box(.28, .9, .3, armor, s * .22, .45, 0), box(.32, .14, .42, dark, s * .22, .03, .05));
+      }
+      const core = new T.Mesh(new T.OctahedronGeometry(.13), vis); core.position.set(0, 1.62, .32); g.add(core);
+      return g;
+    },
+    kristal() {
+      const g = new T.Group(), c1 = M(0x63e6e2, {emissive:0x1aa6a6, emissiveIntensity:.6, metalness:.1, roughness:.2}), c2 = M(0xff8a65, {emissive:0xc2401c, emissiveIntensity:.6, roughness:.2});
+      [[0, 0, 1.9, .38, c1], [.55, .3, 1.2, .26, c2], [-.5, .25, 1.4, .28, c1], [.2, -.55, 1.0, .22, c1], [-.35, -.45, .8, .2, c2]].forEach(([x, z, h, r, m]) => {
+        const k = new T.Mesh(new T.ConeGeometry(r, h, 6), m); k.position.set(x, h / 2, z); k.rotation.set(x * .4, 0, -x * .35); g.add(k);
+      });
+      const rock = new T.Mesh(new T.DodecahedronGeometry(.6), M(0x3d4a4f)); rock.scale.set(1.2, .35, 1); rock.position.y = .05; g.add(rock);
+      return g;
+    },
+    agac() {
+      const g = new T.Group(), bark = M(0x7a4a2c), leaf = M(0x4fb86a), leaf2 = M(0x3a9a58);
+      const tr = new T.Mesh(new T.CylinderGeometry(.12, .2, 1.2, 6), bark); tr.position.y = .6; g.add(tr);
+      [[0, 1.45, 0, .75, leaf], [.35, 1.9, .1, .5, leaf2], [-.3, 2.0, -.15, .48, leaf], [0, 2.35, 0, .4, leaf2]].forEach(([x, y, z, r, m]) => {
+        const f = new T.Mesh(new T.IcosahedronGeometry(r, 0), m); f.position.set(x, y, z); g.add(f);
+      });
+      for (let i = 0; i < 3; i++) { const r = new T.Mesh(new T.DodecahedronGeometry(.18 + i * .05), M(0x7d8a8c)); r.position.set(.9 - i * .5, .1, .5 + i * .2); g.add(r); }
+      return g;
+    },
+    sandik() {
+      const g = new T.Group(), wood = M(0x9a5a2f, {roughness:.8}), gold = M(0xe8b54a, {metalness:.8, roughness:.3});
+      g.add(box(1.6, .8, 1, wood, 0, .4, 0));
+      const lid = new T.Mesh(new T.CylinderGeometry(.5, .5, 1.6, 10, 1, false, 0, Math.PI), wood); lid.rotation.z = Math.PI / 2; lid.position.y = .8; g.add(lid);
+      for (const x of [-.6, .6]) g.add(box(.12, .82, 1.04, gold, x, .4, 0));
+      g.add(box(.26, .3, .08, gold, 0, .78, .52));
+      const gem = new T.Mesh(new T.OctahedronGeometry(.08), M(0xff6a3d, {emissive:0xff6a3d, emissiveIntensity:.8})); gem.position.set(0, .8, .58); g.add(gem);
+      return g;
+    },
+    dugum() {
+      const g = new T.Group();
+      const k = new T.Mesh(new T.TorusKnotGeometry(.65, .22, 180, 20, 2, 3), M(0xff6a3d, {metalness:.7, roughness:.25, flatShading:false}));
+      k.position.y = 1.3; g.add(k); return g;
+    },
+    ada() {
+      const g = new T.Group(), grass = M(0x5cc27a), rock = M(0x6b5a4c), stone = M(0xb9b2a4), en = M(0xffd166, {emissive:0xffb020, emissiveIntensity:.8});
+      [[0, 0, 0, 1], [1.1, .55, -.3, .55], [-.95, 1.05, .25, .45]].forEach(([x, y, z, s]) => {
+        const top = new T.Mesh(new T.CylinderGeometry(.9 * s, .85 * s, .2, 7), grass); top.position.set(x, y + .5, z); g.add(top);
+        const under = new T.Mesh(new T.ConeGeometry(.85 * s, 1.0 * s, 7), rock); under.rotation.x = Math.PI; under.position.set(x, y + .4 - .5 * s, z); g.add(under);
+      });
+      for (let i = 0; i < 4; i++) g.add(box(.22, .1, .3, stone, .35 + i * .22, .7 + i * .11, -.15));
+      const coin = new T.Mesh(new T.TorusGeometry(.12, .04, 6, 14), en); coin.position.set(-.95, 1.85, .25); g.add(coin);
+      return g;
+    },
+    gemi() {
+      const g = new T.Group(), hull = M(0xe5e0d4, {metalness:.4, roughness:.35}), dark = M(0x2b3238, {metalness:.5}), en = M(0x63e6e2, {emissive:0x29c7c7, emissiveIntensity:1}), acc = M(0xff6a3d);
+      const p = new T.Group();
+      const body = new T.Mesh(new T.ConeGeometry(.35, 2.0, 6), hull); body.rotation.z = -Math.PI / 2; p.add(body);
+      const cock = new T.Mesh(new T.SphereGeometry(.22, 8, 6), en); cock.scale.set(1.4, .7, .8); cock.position.set(.35, .22, 0); p.add(cock);
+      for (const s of [-1, 1]) {
+        const w = box(.8, .06, .9, acc, -.35, -.05, s * .55); w.rotation.y = s * .35; p.add(w);
+        const eng = new T.Mesh(new T.CylinderGeometry(.12, .15, .5, 8), dark); eng.rotation.z = Math.PI / 2; eng.position.set(-.75, 0, s * .35); p.add(eng);
+        const fl = new T.Mesh(new T.CircleGeometry(.11, 8), en); fl.rotation.y = -Math.PI / 2; fl.position.set(-1.01, 0, s * .35); p.add(fl);
+      }
+      p.position.y = 1.2; p.rotation.z = .12; g.add(p); return g;
+    },
+    kule() {
+      const g = new T.Group(), stone = M(0xb9b2a4), roof = M(0xff6a3d), wood = M(0x7a4a2c), en = M(0xffd166, {emissive:0xffb020, emissiveIntensity:1});
+      const t = new T.Mesh(new T.CylinderGeometry(.45, .6, 2.2, 8), stone); t.position.y = 1.1; g.add(t);
+      const deck = new T.Mesh(new T.CylinderGeometry(.75, .75, .14, 8), wood); deck.position.y = 2.25; g.add(deck);
+      const top = new T.Mesh(new T.ConeGeometry(.8, .8, 8), roof); top.position.y = 2.9; g.add(top);
+      const lamp = new T.Mesh(new T.OctahedronGeometry(.16), en); lamp.position.y = 2.48; g.add(lamp);
+      g.add(box(.26, .4, .06, wood, 0, .2, .55));
+      return g;
+    },
+    silah() {
+      const g = new T.Group(), body = M(0x3a434a, {metalness:.6, roughness:.35}), plate = M(0xe5e0d4, {metalness:.3}), en = M(0x63e6e2, {emissive:0x29c7c7, emissiveIntensity:1});
+      const p = new T.Group();
+      p.add(box(1.8, .32, .26, body, 0, 0, 0), box(1.1, .2, .3, plate, -.1, .24, 0), box(.28, .6, .22, body, -.35, -.38, 0), box(.5, .26, .22, body, -1.05, -.05, 0));
+      const barrel = new T.Mesh(new T.CylinderGeometry(.09, .11, 1.0, 8), body); barrel.rotation.z = Math.PI / 2; barrel.position.set(1.3, .05, 0); p.add(barrel);
+      for (let i = 0; i < 3; i++) { const c = new T.Mesh(new T.TorusGeometry(.14, .03, 6, 12), en); c.rotation.y = Math.PI / 2; c.position.set(1.0 + i * .22, .05, 0); p.add(c); }
+      p.add(box(.6, .1, .32, en, .1, .12, 0));
+      p.rotation.z = .12; p.position.y = 1.3; g.add(p); return g;
+    }
+  };
+
+  // view modes
+  const modeMats = {
+    clay: new T.MeshStandardMaterial({color:0xd9cdb8, roughness:.9, metalness:0}),
+    wire: new T.MeshBasicMaterial({color:0xff6a3d, wireframe:true}),
+    normal: new T.MeshNormalMaterial({flatShading:true})
+  };
+  let mode = "shaded", spin = !reduce, current = null, idx = 0;
+  function applyMode(obj) {
+    obj.traverse(o => { if (o.isMesh) { if (!o.userData.orig) o.userData.orig = o.material; o.material = mode === "shaded" ? o.userData.orig : modeMats[mode]; o.castShadow = true; } });
+  }
+  function tris(obj) { let t = 0; obj.traverse(o => { if (o.isMesh && o.geometry) { const g = o.geometry; t += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return Math.round(t); }
+  function fit(obj, size) {
+    const b = new T.Box3().setFromObject(obj), s = b.getSize(new T.Vector3()), m = Math.max(s.x, s.y, s.z) || 1;
+    obj.scale.multiplyScalar(size / m);
+    const b2 = new T.Box3().setFromObject(obj), c = b2.getCenter(new T.Vector3());
+    obj.position.x -= c.x; obj.position.z -= c.z; obj.position.y -= b2.min.y;
+  }
+  function wrap(obj) { const w = new T.Group(); w.add(obj); fit(obj, 2.4); return w; }
+  function show(obj, label) {
+    if (current) scene.remove(current);
+    current = obj; applyMode(obj); scene.add(obj);
+    $("#pname").textContent = label;
+    $("#tris").textContent = tris(obj).toLocaleString("tr-TR") + " üçgen";
+  }
+  const loader = T.GLTFLoader ? new T.GLTFLoader() : null;
+  function loadUrl(url, label, done) {
+    if (!loader) { vmsg.textContent = "Model yükleyici açılamadı."; return; }
+    vmsg.textContent = "Model yükleniyor…";
+    loader.load(url, g => { vmsg.textContent = ""; show(wrap(g.scene), label); done && done(); },
+      p => { if (p.total) vmsg.textContent = "Model yükleniyor… %" + Math.round(p.loaded / p.total * 100); else vmsg.textContent = "Model yükleniyor… " + Math.round(p.loaded / 1024) + " KB"; },
+      () => { vmsg.textContent = "Bu model açılamadı. .glb dosyası olduğundan emin ol."; });
+  }
+  function openProject(i) {
+    idx = (i + CONFIG.projects.length) % CONFIG.projects.length;
+    const p = CONFIG.projects[idx];
+    if (p.model) loadUrl(p.model, p.title);
+    else show(wrap((shapes[p.shape] || shapes.dugum)()), p.title);
+  }
+
+  $("#modes").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.m === "spin") { spin = !spin; b.setAttribute("aria-pressed", spin); b.classList.toggle("on", spin); return; }
+    mode = b.dataset.m;
+    document.querySelectorAll("#modes button:not([data-m=spin])").forEach(x => x.classList.toggle("on", x === b));
+    if (current) applyMode(current);
+  });
+  $("#modes [data-m=spin]").classList.toggle("on", spin);
+  $("#prev").addEventListener("click", () => openProject(idx - 1));
+  $("#next").addEventListener("click", () => openProject(idx + 1));
+  $("#inv").addEventListener("click", e => {
+    const b = e.target.closest("[data-open]"); if (!b) return;
+    openProject(+b.dataset.open); view.scrollIntoView({block: "center"});
+  });
+  $("#glb").addEventListener("change", e => {
+    const f = e.target.files[0]; if (!f) return;
+    loadUrl(URL.createObjectURL(f), f.name.replace(/\.(glb|gltf)$/i, ""));
+  });
+
+  // resize + render loop (paused when hidden)
+  function size() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  const ro = new ResizeObserver(size); ro.observe(view); size();
+  let visible = true;
+  const vo = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); vo.observe(view);
+  const clock = new T.Clock(), fpsEl = $("#fps"); let fc = 0, ft = 0;
+  function tick() {
+    requestAnimationFrame(tick);
+    const dt = Math.min(clock.getDelta(), .05);
+    if (!visible || document.hidden) return;
+    if (current && spin) current.rotation.y += dt * .45;
+    dust.rotation.y += dt * .03;
+    animPed(dt);
+    fc++; ft += dt; if (ft > .5) { fpsEl.textContent = "LOD 0 | " + Math.round(fc / ft) + " FPS"; fc = 0; ft = 0; }
+    ctl.update(); renderer.render(scene, cam);
+  }
+  vmsg.textContent = "";
+  openProject(0); tick();
+
+  // keys: W wireframe toggle, arrows cycle models when the viewer is in view
+  document.addEventListener("keydown", e => {
+    if (e.target.closest("input,textarea")) return;
+    if (visible && e.key === "ArrowRight" && !e.target.closest("nav")) openProject(idx + 1);
+    if (visible && e.key === "ArrowLeft" && !e.target.closest("nav")) openProject(idx - 1);
+  });
+
+  // inventory thumbnails rendered from the placeholder models
+  const tr = new T.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
+  tr.setSize(400, 300, false); tr.outputEncoding = T.sRGBEncoding;
+  const ts = new T.Scene(); lights(ts);
+  const tc = new T.PerspectiveCamera(36, 4 / 3, .1, 50); tc.position.set(3.4, 2.4, 4.6); tc.lookAt(0, 1.1, 0);
+  const todo = CONFIG.projects.map((p, i) => [p, i]).filter(([p]) => !p.image && !p.model);
+  (function next() {
+    const it = todo.shift();
+    if (!it) { tr.dispose(); tr.forceContextLoss && tr.forceContextLoss(); return; }
+    const [p, i] = it, o = wrap((shapes[p.shape] || shapes.dugum)());
+    o.rotation.y = -.5; o.traverse(m => { if (m.isMesh) m.castShadow = true; });
+    ts.add(o); tr.render(ts, tc);
+    const img = new Image(); img.alt = p.title; img.src = tr.domElement.toDataURL("image/png");
+    document.getElementById("th" + i).appendChild(img);
+    ts.remove(o); setTimeout(next, 30);
+  })();
+} catch (err) {
+  vmsg.textContent = "Bu cihazda 3D sahne açılamadı (WebGL kapalı olabilir).";
+}
+}
+</script>
+</body>
+</html>
