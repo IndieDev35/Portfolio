@@ -1,5 +1,23 @@
 [
   {
+    "title": "Droid",
+    "type": "Karakter",
+    "year": "",
+    "rarity": "Epik",
+    "tools": [],
+    "desc": "",
+    "model": "models/Droid.glb"
+  },
+  {
+    "title": "Rocket Launcher",
+    "type": "Silah",
+    "year": "",
+    "rarity": "Epik",
+    "tools": [],
+    "desc": "",
+    "model": "models/Rocket Launcher .glb"
+  },
+  {
     "title": "Zırhlı robot karakter",
     "type": "Karakter",
     "year": "2026",

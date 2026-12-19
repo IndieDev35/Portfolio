@@ -934,7 +934,7 @@ else try {
   const onPages = /github\.io$/.test(location.hostname);
   async function gh(path, opt) {
     const res = await fetch("https://api.github.com/repos/" + GH.o + "/" + GH.r + path, Object.assign({headers: {Authorization: "Bearer " + GH.t, Accept: "application/vnd.github+json"}}, opt || {}));
-    if (!res.ok && res.status !== 404) { let m = ""; try { m = (await res.json()).message || ""; } catch (e) {} throw new Error(res.status + (m ? " · " + m : "")); }
+    if (!res.ok && res.status !== 404) { let m = ""; try { m = (await res.json()).message || ""; } catch (e) {} if (res.status === 403 || res.status === 401) m = "Anahtarın bu depoya yazma izni yok. GitHub'da anahtarın Contents iznini Read and write yap"; throw new Error(res.status + (m ? " · " + m : "")); }
     return res;
   }
   const enc = p => p.split("/").map(encodeURIComponent).join("/");
