@@ -1,5 +1,18 @@
 [
   {
+    "title": "Albatron Boss",
+    "type": "Boss",
+    "year": "",
+    "rarity": "Efsanevi",
+    "tools": [
+      "Blender",
+      "Gemini",
+      "Unity"
+    ],
+    "desc": "Albatron Boss Battle",
+    "model": "models/albatron-boss-mxu7hehq.glb"
+  },
+  {
     "title": "Rocket Launcher",
     "type": "Asset",
     "year": "2025",
